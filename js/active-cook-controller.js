@@ -15,8 +15,7 @@ import {
 import {
   applyObservation,
   clearPendingRecheck,
-  editLatestObservationTimestamp,
-  pendingRecheckDate
+  editLatestObservationTimestamp
 } from './observations.js';
 import {
   completeStep,
@@ -176,14 +175,14 @@ export function createActiveCookController({
     const nextTask = getNextScheduledTask(schedule, state.completed, state.rechecks, state.started);
     if (!nextTask) return false;
 
-    const pending = pendingRecheckDate(state.rechecks, nextTask.step.id);
+    const pending = state.rechecks[nextTask.step.id];
     let nextState;
-    if (pending) {
+    if (pending || nextTask.checkCompletion) {
       nextState = {
         ...state,
         rechecks: {
           ...state.rechecks,
-          [nextTask.step.id]: new Date(pending.getTime() + minutes * 60000).toISOString()
+          [nextTask.step.id]: new Date(nextTask.actionAt.getTime() + minutes * 60000).toISOString()
         }
       };
     } else {

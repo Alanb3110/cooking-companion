@@ -6,7 +6,7 @@ import { renderPreCook } from './js/prep-ui.js';
 import { clearJournal, createSessionId, readJournal } from './js/journal.js';
 import { renderJournalEntries } from './js/journal-ui.js';
 import { recommendedStartFromPlan, resolveSessionServingTarget } from './js/meal-planner.js';
-import { getNextScheduledTask, plannedDurationMin } from './js/planner.js';
+import { getNextScheduledTask, plannedDurationMin, waitingForStep } from './js/planner.js';
 import {
   getObservationOptions,
   observationsForStep,
@@ -666,7 +666,10 @@ function renderTasks(expandedStepId = null) {
     } else if (lifecycle === 'active') {
       sub.textContent = `EN COURS${baseSummary ? ` · ${baseSummary}` : ''}`;
     } else {
-      sub.textContent = baseSummary;
+      const waiting = lifecycle === 'upcoming' && waitingForStep(step, schedule, state.completed, state.started);
+      sub.textContent = waiting && state.started[waiting.id]
+        ? `En attente de « ${waiting.title} » · ${baseSummary}`
+        : baseSummary;
     }
     title.append(strong, sub);
 
@@ -779,11 +782,16 @@ function updateNextTask() {
   }
 
   const pending = pendingRecheckDate(state.rechecks, next.step.id);
-  const target = pending || next.start;
+  const target = next.actionAt;
   const now = new Date();
   const deltaMin = Math.round((target - now) / 60000);
 
-  nextTaskName.textContent = `${formatTime(target)} · ${pending ? 'Recontrôler · ' : ''}${next.step.title}`;
+  const action = next.checkCompletion ? 'Vérifier la fin · ' : pending ? 'Recontrôler · ' : '';
+  nextTaskName.textContent = `${formatTime(target)} · ${action}${next.step.title}`;
+  if (next.checkCompletion && deltaMin <= 1) {
+    nextTaskCountdown.textContent = next.step.completion?.description || 'Vérifie si cette étape est terminée.';
+    return;
+  }
   if (pending) {
     if (deltaMin > 1) nextTaskCountdown.textContent = `Recontrôle dans ${deltaMin} min`;
     else if (deltaMin >= -1) nextTaskCountdown.textContent = 'Recontrôle maintenant';

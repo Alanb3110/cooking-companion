@@ -434,13 +434,32 @@ export function shiftDependentTasks(recipe, taskShifts, completed, sourceStepId,
   return next;
 }
 
-export function getNextScheduledTask(schedule, completed, nextActionTimes = {}, started = {}) {
-  const candidates = schedule.filter(item => {
-    if (completed[item.step.id]) return false;
-    if (validTimestamp(nextActionTimes[item.step.id])) return true;
-    return !started[item.step.id];
+export function waitingForStep(step, schedule, completed, started) {
+  const prerequisite = step.dependencies?.find(dependency => {
+    const id = dependency.stepId;
+    if (completed[id]) return false;
+    return dependency.relation !== 'after_start' || !started[id];
   });
-  if (!candidates.length) return null;
-  const effectiveTime = item => validTimestamp(nextActionTimes[item.step.id])?.getTime() ?? item.start.getTime();
-  return [...candidates].sort((a, b) => effectiveTime(a) - effectiveTime(b) || schedule.indexOf(a) - schedule.indexOf(b))[0];
+  if (prerequisite) return schedule.find(item => item.step.id === prerequisite.stepId)?.step;
+  if (!step.resources?.includes('woodfire')) return null;
+  return schedule.find(({ step: other }) =>
+    other.id !== step.id && other.resources?.includes('woodfire')
+    && started[other.id] && !completed[other.id]
+  )?.step ?? null;
+}
+
+export function getNextScheduledTask(schedule, completed, nextActionTimes = {}, started = {}) {
+  let next = null;
+  for (const item of schedule) {
+    const { step } = item;
+    if (completed[step.id]) continue;
+    const pending = validTimestamp(nextActionTimes[step.id]);
+    const active = Boolean(started[step.id]);
+    if (!pending && !active && waitingForStep(step, schedule, completed, started)) continue;
+    const actionAt = pending || (active ? item.end : item.start);
+    if (!next || actionAt < next.actionAt) {
+      next = { ...item, actionAt, checkCompletion: active && !pending };
+    }
+  }
+  return next;
 }

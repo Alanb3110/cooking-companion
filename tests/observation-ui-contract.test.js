@@ -21,7 +21,7 @@ test('active cook persists observation and pending-recheck state', () => {
 });
 
 test('pending recheck becomes the next-action clock instead of shifting historical start', () => {
-  assert.match(appJs, /const target = pending \|\| next\.start/);
+  assert.match(appJs, /const target = next\.actionAt/);
   assert.match(appJs, /Recontrôler ·/);
   assert.match(appJs, /Recontrôle dans/);
   assert.doesNotMatch(appJs, /addStepDelay\(state\.taskShifts, nextTask\.step\.id, minutes\);\s*state\.rechecks/);
