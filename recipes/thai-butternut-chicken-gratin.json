@@ -20,10 +20,10 @@
     "max": 4
   },
   "timing": {
-    "activePrepMin": 25,
+    "activePrepMin": 30,
     "elapsedRangeMin": [
       40,
-      55
+      60
     ]
   },
   "temperature": {
@@ -54,6 +54,7 @@
         "pepper"
       ],
       "stepIds": [
+        "prep-veg",
         "veg",
         "chicken",
         "sauce",
@@ -252,6 +253,31 @@
   ],
   "steps": [
     {
+      "id": "prep-veg",
+      "component": "main",
+      "title": "Découper les légumes",
+      "summary": "Éplucher · vider · cubes de 15–20 mm",
+      "durationRangeMin": [
+        7,
+        10
+      ],
+      "durationPlanMin": 8,
+      "resources": [],
+      "details": [
+        "Éplucher {{use:veg}} de butternut, retirer les graines et couper la chair en cubes de 15–20 mm."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Légumes découpés"
+      },
+      "ingredientUsage": [
+        {
+          "id": "veg",
+          "ingredientId": "veg"
+        }
+      ]
+    },
+    {
       "id": "veg",
       "component": "main",
       "title": "Précuire les légumes",
@@ -261,23 +287,23 @@
         14
       ],
       "durationPlanMin": 12,
-      "dependencies": [],
+      "dependencies": [
+        {
+          "stepId": "prep-veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
       "resources": [
         "microwave"
       ],
       "details": [
-        "Couper {{use:veg}} en cubes de 15–20 mm après épluchage et retrait des graines. Couvrir sans fermer hermétiquement, cuire par séquences à environ 800 W. Le couteau pénètre avec une légère résistance ; les cubes ne s’écrasent pas."
+        "Placer les cubes dans un récipient adapté, couvrir sans fermer hermétiquement, cuire par séquences à environ 800 W. Le couteau pénètre avec une légère résistance ; les cubes ne s’écrasent pas."
       ],
       "completion": {
         "type": "tenderness",
         "description": "Légumes presque tendres, non détrempés"
-      },
-      "ingredientUsage": [
-        {
-          "id": "veg",
-          "ingredientId": "veg"
-        }
-      ]
+      }
     },
     {
       "id": "chicken",
@@ -289,7 +315,13 @@
         10
       ],
       "durationPlanMin": 9,
-      "dependencies": [],
+      "dependencies": [
+        {
+          "stepId": "prep-veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
       "resources": [
         "stovetop"
       ],

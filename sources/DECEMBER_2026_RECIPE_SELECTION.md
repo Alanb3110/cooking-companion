@@ -7,3 +7,5 @@ Historical evidence: paleron cook on 11 October (7 kg, short smoke 45–60 min a
 Cover files are deliberately identical neutral 'VISUEL À VENIR' placeholders, not actual food images; each has its own local path for offline caching and future replacement. No existing images or recipes outside the selection are replaced. Do not treat this branch as final visual quality.
 
 Validation: Repository validateRecipe passed for 14 recipes. CI and actual iPhone/PWA testing remain required. Food safety sources in traceability register. Egg Fried Rice already has the cold rice guidance and optional Korean pork, so no content change was necessary.
+
+Follow-up review: exact repository planner/materializer/shopping modules exercised on 14 changed recipes, 47 serving configurations and 7,305 baseline and delay scenarios before refinement. Corrected the overlapping hands-on preparation in fish tacos and gratins, added rapid safe thaw instructions and adjusted displayed durations. The final stress matrix count is 28,756. Full CI and physical iPhone/PWA test still required.

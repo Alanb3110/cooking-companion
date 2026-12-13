@@ -274,7 +274,13 @@
       "title": "Paner le poisson",
       "summary": "Poisson pané",
       "durationMin": 10,
-      "dependencies": [],
+      "dependencies": [
+        {
+          "stepId": "slaw",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
       "resources": [],
       "details": [
         "Sécher {{use:fish}} de poisson décongelé, couper en bandes. Préparer trois bols : {{use:flour}} de farine, {{use:paprika}} de paprika et le reste de {{use:salt}} et {{use:pepper}} ; {{use:eggs}} battus ; {{use:panko}} de panko. Paner, jeter les restes contaminés, pulvériser {{use:oil}} d’huile."
@@ -399,7 +405,7 @@
       "durationMin": 4,
       "dependencies": [
         {
-          "stepId": "slaw",
+          "stepId": "preheat",
           "relation": "after_finish",
           "lagMin": 0
         }

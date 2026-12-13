@@ -281,7 +281,8 @@
       "details": [
         "Si la côte vient du congélateur, vérifier qu’elle est complètement décongelée. Ne pas démarrer un fumage basse température avec un cœur gelé ; poursuivre la décongélation au réfrigérateur ou décongeler par une méthode sûre puis cuire immédiatement.",
         "Éponger {{use:beef-meat}} de bœuf puis répartir {{use:beef-salt-use}} de sel et {{use:beef-pepper}} de poivre.",
-        "Appliquer au maximum {{use:beef-oil}} d’huile neutre, uniquement comme très léger film si la surface est sèche."
+        "Appliquer au maximum {{use:beef-oil}} d’huile neutre, uniquement comme très léger film si la surface est sèche.",
+        "Si le temps manque, décongeler en sachet étanche dans l’eau froide, renouveler l’eau toutes les 30 min et cuire immédiatement après décongélation complète. Ne pas décongeler à température ambiante."
       ],
       "completion": {
         "type": "manual",
@@ -420,7 +421,14 @@
       "completion": {
         "type": "checkpoint",
         "description": "Woodfire stabilisé"
-      }
+      },
+      "dependencies": [
+        {
+          "stepId": "season-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ]
     },
     {
       "id": "smoke-beef",

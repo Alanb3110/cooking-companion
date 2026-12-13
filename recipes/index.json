@@ -174,9 +174,9 @@
         180
       ],
       "servings": {
+        "reference": 4,
         "min": 2,
-        "max": 6,
-        "reference": 4
+        "max": 6
       },
       "visual": {
         "theme": "embers",
@@ -959,10 +959,10 @@
         "Repas complet"
       ],
       "difficulty": "Facile",
-      "activePrepMin": 25,
+      "activePrepMin": 30,
       "elapsedRangeMin": [
         35,
-        50
+        55
       ],
       "servings": {
         "reference": 4,
@@ -991,10 +991,10 @@
         "Repas complet"
       ],
       "difficulty": "Facile",
-      "activePrepMin": 25,
+      "activePrepMin": 30,
       "elapsedRangeMin": [
         40,
-        55
+        60
       ],
       "servings": {
         "reference": 4,
