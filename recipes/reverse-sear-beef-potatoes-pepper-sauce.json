@@ -1,1 +1,768 @@
-{"schemaVersion":1,"id":"reverse-sear-beef-potatoes-pepper-sauce","version":2,"serviceStepId":"serve","title":"Bœuf reverse-sear, grenailles croustillantes & sauce poivre","description":"Pièce de bœuf fumée doucement puis saisie très chaud, avec grenailles croustillantes et sauce au poivre sans alcool préparée en parallèle.","heroImage":null,"tags":["bœuf","reverse-sear","température","repas-complet"],"difficulty":"intermédiaire","servings":{"reference":4,"min":2,"max":6},"timing":{"activePrepMin":40,"elapsedRangeMin":[110,150]},"temperature":{"enabled":true,"defaultTargetC":63,"guidanceId":"FS-USDA-WHOLE-CUT-63C-3MIN"},"components":[{"id":"beef","type":"main","title":"Bœuf reverse-sear","ingredientIds":["beef","beef-salt","black-pepper","neutral-oil"],"stepIds":["season-beef","temper-beef","preheat-smoker","smoke-beef","hold-beef","preheat-grill","sear-beef","rest-beef"]},{"id":"potatoes","type":"side","title":"Grenailles croustillantes","ingredientIds":["potatoes","olive-oil","potato-salt","smoked-paprika"],"stepIds":["parboil-potatoes","season-potatoes","airfry-potatoes"]},{"id":"pepper-sauce","type":"sauce","title":"Sauce au poivre sans alcool","ingredientIds":["shallot","butter","beef-stock","cream","peppercorns","mustard"],"stepIds":["make-pepper-sauce"]}],"ingredients":[{"id":"beef","name":"Pièce de bœuf épaisse","quantity":1200,"unit":"g","scale":{"type":"linear"},"category":"viande","preparation":"Picanha, faux-filet épais ou côte désossée; idéalement une pièce unique de 4–6 cm"},{"id":"beef-salt","name":"Sel pour le bœuf","quantity":12,"unit":"g","scale":{"type":"linear"},"category":"epicerie"},{"id":"black-pepper","name":"Poivre noir moulu","quantity":4,"unit":"g","scale":{"type":"linear"},"category":"epicerie"},{"id":"neutral-oil","name":"Huile neutre","quantity":10,"unit":"mL","scale":{"type":"linear"},"category":"epicerie"},{"id":"potatoes","name":"Pommes de terre grenaille","quantity":900,"unit":"g","scale":{"type":"linear"},"category":"fruits-legumes"},{"id":"olive-oil","name":"Huile d’olive","quantity":25,"unit":"mL","scale":{"type":"linear"},"category":"epicerie"},{"id":"potato-salt","name":"Sel pour les pommes de terre","quantity":8,"unit":"g","scale":{"type":"linear"},"category":"epicerie"},{"id":"smoked-paprika","name":"Paprika fumé","quantity":5,"unit":"g","scale":{"type":"linear"},"category":"epicerie"},{"id":"shallot","name":"Échalotes","quantity":2,"unit":"piece","scale":{"type":"step","breakpoints":[{"maxServings":3,"quantity":1},{"maxServings":6,"quantity":2}]},"category":"fruits-legumes"},{"id":"butter","name":"Beurre","quantity":25,"unit":"g","scale":{"type":"linear"},"category":"produits-frais"},{"id":"beef-stock","name":"Bouillon de bœuf","quantity":250,"unit":"mL","scale":{"type":"linear"},"category":"epicerie"},{"id":"cream","name":"Crème entière","quantity":150,"unit":"mL","scale":{"type":"linear"},"category":"produits-frais"},{"id":"peppercorns","name":"Poivre concassé","quantity":8,"unit":"g","scale":{"type":"linear"},"category":"epicerie"},{"id":"mustard","name":"Moutarde","quantity":10,"unit":"g","scale":{"type":"linear"},"category":"epicerie"}],"equipment":[{"id":"woodfire","name":"Ninja Woodfire"},{"id":"grill-surface","name":"Grille/plaque Woodfire"},{"id":"air-fry-basket","name":"Panier Air Fry Woodfire"},{"id":"thermometer","name":"Thermomètre/sonde à cœur"},{"id":"saucepan","name":"Petite casserole"},{"id":"pot","name":"Casserole pour les pommes de terre"},{"id":"pellets","name":"Pellets Woodfire","consumable":true,"displayQuantity":"1 petite dose"}],"steps":[{"id":"season-beef","component":"beef","title":"Assaisonner le bœuf","summary":"Sel · poivre · très léger film d’huile","durationMin":5,"resources":[],"details":["Éponger {{use:beef-meat}} de bœuf puis répartir {{use:beef-salt-use}} de sel et {{use:beef-pepper}} de poivre.","Appliquer au maximum {{use:beef-oil}} d’huile neutre, uniquement comme très léger film si la surface est sèche."],"completion":{"type":"manual","description":"Pièce uniformément assaisonnée"},"ingredientUsage":[{"id":"beef-meat","ingredientId":"beef"},{"id":"beef-salt-use","ingredientId":"beef-salt"},{"id":"beef-pepper","ingredientId":"black-pepper"},{"id":"beef-oil","ingredientId":"neutral-oil"}]},{"id":"temper-beef","component":"beef","title":"Laisser tempérer le bœuf","summary":"30 min · sonde en place","durationMin":30,"dependencies":[{"stepId":"season-beef","relation":"after_finish","lagMin":0}],"resources":["passive"],"details":["Laisser la pièce hors du réfrigérateur environ 30 min.","Placer la sonde au centre de la zone la plus épaisse."],"completion":{"type":"time","description":"30 min de tempérage et sonde correctement placée"}},{"id":"parboil-potatoes","component":"potatoes","title":"Précuire les grenailles","summary":"8 à 10 min à l’eau","durationRangeMin":[8,10],"durationPlanMin":9,"resources":["stovetop"],"details":["Cuire dans l’eau salée jusqu’à presque tendres, puis égoutter et laisser sécher à la vapeur."],"completion":{"type":"tenderness","description":"Presque tendres mais assez fermes pour rester intactes"}},{"id":"season-potatoes","component":"potatoes","title":"Assaisonner les grenailles","summary":"Huile · paprika fumé","durationMin":5,"dependencies":[{"stepId":"parboil-potatoes","relation":"after_finish","lagMin":0}],"resources":[],"details":["Mélanger {{use:pot-potatoes}} de grenailles avec {{use:pot-oil}} d’huile d’olive, {{use:pot-salt}} de sel et {{use:pot-paprika}} de paprika fumé."],"completion":{"type":"manual","description":"Pommes de terre assaisonnées"},"ingredientUsage":[{"id":"pot-potatoes","ingredientId":"potatoes"},{"id":"pot-oil","ingredientId":"olive-oil"},{"id":"pot-salt","ingredientId":"potato-salt"},{"id":"pot-paprika","ingredientId":"smoked-paprika"}]},{"id":"preheat-smoker","component":"beef","title":"Préchauffer le Woodfire","summary":"SMOKER 120 °C · pellets","durationMin":10,"resources":["woodfire"],"woodfire":{"mode":"SMOKER","temperatureC":120,"smoke":true,"pellets":true,"support":"grill_surface","covered":false,"temperatureRangeC":[115,125],"placement":"Grille en place, appareil vide."},"details":["Mode SMOKER à 120 °C, fumée activée, pellets chargés."],"completion":{"type":"checkpoint","description":"Woodfire stabilisé"}},{"id":"smoke-beef","component":"beef","title":"Fumer doucement le bœuf","summary":"SMOKER 120 °C · étape intermédiaire 52–55 °C","durationRangeMin":[45,70],"durationPlanMin":55,"dependencies":[{"stepId":"temper-beef","relation":"after_finish","lagMin":0},{"stepId":"preheat-smoker","relation":"after_finish","lagMin":0}],"resources":["woodfire"],"woodfire":{"mode":"SMOKER","temperatureC":120,"smoke":true,"pellets":true,"support":"grill_surface","covered":false,"temperatureRangeC":[115,125],"placement":"Pièce directement sur la grille."},"details":["Fumer jusqu’à environ 52–55 °C au centre avant la saisie finale.","Cette température est un jalon intermédiaire: la pièce n’est pas encore au critère final de service.","Le temps dépend fortement de l’épaisseur et de la température initiale."],"completion":{"type":"combined","description":"Centre autour de 52–55 °C et surface sèche/fumée, prêt pour la saisie"}},{"id":"hold-beef","component":"beef","title":"Faire patienter le bœuf","summary":"Repos court pendant les pommes de terre","durationMin":10,"dependencies":[{"stepId":"smoke-beef","relation":"after_finish","lagMin":0}],"resources":["passive"],"details":["Déposer sur une grille ou un plat, sans couvrir hermétiquement.","Ce repos permet de libérer le Woodfire pour les pommes de terre avant la saisie."],"completion":{"type":"time","description":"Repos court effectué"}},{"id":"airfry-potatoes","component":"potatoes","title":"Croustiller les grenailles","summary":"AIR FRY 205 °C · 16 à 20 min","durationRangeMin":[16,20],"durationPlanMin":18,"dependencies":[{"stepId":"season-potatoes","relation":"after_finish","lagMin":0},{"stepId":"smoke-beef","relation":"after_finish","lagMin":0}],"resources":["woodfire"],"woodfire":{"mode":"AIR_FRY","temperatureC":205,"smoke":false,"pellets":false,"support":"air_fry_basket","covered":false,"temperatureRangeC":[200,210],"placement":"Panier Air Fry, couche aussi aérée que possible."},"details":["Installer le panier Air Fry après le fumage du bœuf.","Secouer à mi-cuisson et pousser jusqu’à une croûte nette."],"completion":{"type":"appearance","description":"Grenailles dorées et croustillantes"}},{"id":"make-pepper-sauce","component":"pepper-sauce","title":"Préparer la sauce au poivre","summary":"Bouillon · crème · poivre · sans alcool","durationMin":15,"resources":["stovetop"],"details":["Faire suer {{use:pepper-shallot}} d’échalotes finement ciselées dans {{use:pepper-butter}} de beurre sans coloration forte.","Ajouter {{use:pepper-pepper}} de poivre concassé puis {{use:pepper-stock}} de bouillon; réduire environ de moitié.","Ajouter {{use:pepper-cream}} de crème et {{use:pepper-mustard}} de moutarde, puis réduire jusqu’à texture nappante. Ajuster le sel après dégustation."],"completion":{"type":"appearance","description":"Sauce nappante, poivrée et équilibrée"},"ingredientUsage":[{"id":"pepper-shallot","ingredientId":"shallot"},{"id":"pepper-butter","ingredientId":"butter"},{"id":"pepper-stock","ingredientId":"beef-stock"},{"id":"pepper-cream","ingredientId":"cream"},{"id":"pepper-pepper","ingredientId":"peppercorns"},{"id":"pepper-mustard","ingredientId":"mustard"}]},{"id":"preheat-grill","component":"beef","title":"Monter le Woodfire pour la saisie","summary":"GRILL 260 °C · très chaud","durationMin":8,"dependencies":[{"stepId":"airfry-potatoes","relation":"after_finish","lagMin":0},{"stepId":"hold-beef","relation":"after_finish","lagMin":0}],"resources":["woodfire"],"woodfire":{"mode":"GRILL","temperatureC":260,"smoke":false,"pellets":false,"support":"grill_surface","covered":false,"temperatureRangeC":[250,260],"placement":"Remettre la grille/plaque et préchauffer à très haute température."},"details":["Retirer le panier Air Fry et remettre la surface de grill.","Laisser la surface devenir très chaude avant de remettre le bœuf."],"completion":{"type":"checkpoint","description":"Surface de grill très chaude"}},{"id":"sear-beef","component":"beef","title":"Saisir le bœuf","summary":"GRILL 260 °C · atteindre 63 °C","durationRangeMin":[4,8],"durationPlanMin":6,"dependencies":[{"stepId":"preheat-grill","relation":"after_finish","lagMin":0}],"resources":["woodfire"],"woodfire":{"mode":"GRILL","temperatureC":260,"smoke":false,"pellets":false,"support":"grill_surface","covered":false,"temperatureRangeC":[250,260],"placement":"Saisir directement sur la grille/plaque, retourner pour colorer les faces."},"details":["Saisir rapidement en retournant pour obtenir une croûte brune sans brûler.","Contrôler au centre; la température finale est prioritaire sur le temps annoncé."],"completion":{"type":"temperature","description":"63 °C à cœur au point le plus froid"},"recheck":{"notReadyMin":2}},{"id":"rest-beef","component":"beef","title":"Laisser reposer le bœuf","summary":"5 min minimum","durationMin":5,"dependencies":[{"stepId":"sear-beef","relation":"after_finish","lagMin":0}],"resources":["passive"],"details":["Laisser reposer au moins 5 min avant de trancher; ne pas enfermer hermétiquement."],"completion":{"type":"time","description":"Repos d’au moins 5 min effectué"}},{"id":"plate","component":"meal","title":"Trancher et dresser","summary":"Bœuf · grenailles · sauce au poivre","durationMin":6,"dependencies":[{"stepId":"rest-beef","relation":"after_finish","lagMin":0},{"stepId":"airfry-potatoes","relation":"after_finish","lagMin":0},{"stepId":"make-pepper-sauce","relation":"after_finish","lagMin":0}],"resources":[],"details":["Trancher le bœuf contre les fibres.","Servir avec les grenailles et la sauce au poivre à part ou nappée légèrement."],"completion":{"type":"manual","description":"Repas dressé"}},{"id":"serve","component":"meal","title":"À table","summary":"Servir chaud","durationMin":0,"dependencies":[{"stepId":"plate","relation":"after_finish","lagMin":0}],"resources":[],"plan":{"anchor":"serve"},"completion":{"type":"manual","description":"Repas servi"}}]}
+{
+  "schemaVersion": 1,
+  "id": "reverse-sear-beef-potatoes-pepper-sauce",
+  "version": 3,
+  "serviceStepId": "serve",
+  "title": "Bœuf reverse-sear, grenailles croustillantes & sauce poivre",
+  "description": "Pièce de bœuf fumée doucement puis saisie très chaud, avec grenailles croustillantes et sauce au poivre sans alcool préparée en parallèle. Départ froid : décongélation complète obligatoire avant fumage ; durée pilotée à la sonde.",
+  "heroImage": null,
+  "tags": [
+    "bœuf",
+    "reverse-sear",
+    "température",
+    "repas-complet"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 6
+  },
+  "timing": {
+    "activePrepMin": 40,
+    "elapsedRangeMin": [
+      110,
+      180
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 63,
+    "guidanceId": "FS-USDA-WHOLE-CUT-63C-3MIN"
+  },
+  "components": [
+    {
+      "id": "beef",
+      "type": "main",
+      "title": "Bœuf reverse-sear",
+      "ingredientIds": [
+        "beef",
+        "beef-salt",
+        "black-pepper",
+        "neutral-oil"
+      ],
+      "stepIds": [
+        "season-beef",
+        "temper-beef",
+        "preheat-smoker",
+        "smoke-beef",
+        "hold-beef",
+        "preheat-grill",
+        "sear-beef",
+        "rest-beef"
+      ]
+    },
+    {
+      "id": "potatoes",
+      "type": "side",
+      "title": "Grenailles croustillantes",
+      "ingredientIds": [
+        "potatoes",
+        "olive-oil",
+        "potato-salt",
+        "smoked-paprika"
+      ],
+      "stepIds": [
+        "parboil-potatoes",
+        "season-potatoes",
+        "airfry-potatoes"
+      ]
+    },
+    {
+      "id": "pepper-sauce",
+      "type": "sauce",
+      "title": "Sauce au poivre sans alcool",
+      "ingredientIds": [
+        "shallot",
+        "butter",
+        "beef-stock",
+        "cream",
+        "peppercorns",
+        "mustard"
+      ],
+      "stepIds": [
+        "make-pepper-sauce"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "beef",
+      "name": "Pièce de bœuf épaisse",
+      "quantity": 1200,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "viande",
+      "preparation": "Picanha, faux-filet épais ou côte désossée; idéalement une pièce unique de 4–6 cm"
+    },
+    {
+      "id": "beef-salt",
+      "name": "Sel pour le bœuf",
+      "quantity": 12,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "black-pepper",
+      "name": "Poivre noir moulu",
+      "quantity": 4,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "neutral-oil",
+      "name": "Huile neutre",
+      "quantity": 10,
+      "unit": "mL",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "potatoes",
+      "name": "Pommes de terre grenaille",
+      "quantity": 900,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "fruits-legumes"
+    },
+    {
+      "id": "olive-oil",
+      "name": "Huile d’olive",
+      "quantity": 25,
+      "unit": "mL",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "potato-salt",
+      "name": "Sel pour les pommes de terre",
+      "quantity": 8,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "smoked-paprika",
+      "name": "Paprika fumé",
+      "quantity": 5,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "shallot",
+      "name": "Échalotes",
+      "quantity": 2,
+      "unit": "piece",
+      "scale": {
+        "type": "step",
+        "breakpoints": [
+          {
+            "maxServings": 3,
+            "quantity": 1
+          },
+          {
+            "maxServings": 6,
+            "quantity": 2
+          }
+        ]
+      },
+      "category": "fruits-legumes"
+    },
+    {
+      "id": "butter",
+      "name": "Beurre",
+      "quantity": 25,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "produits-frais"
+    },
+    {
+      "id": "beef-stock",
+      "name": "Bouillon de bœuf",
+      "quantity": 250,
+      "unit": "mL",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "cream",
+      "name": "Crème entière",
+      "quantity": 150,
+      "unit": "mL",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "produits-frais"
+    },
+    {
+      "id": "peppercorns",
+      "name": "Poivre concassé",
+      "quantity": 8,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "quantity": 10,
+      "unit": "g",
+      "scale": {
+        "type": "linear"
+      },
+      "category": "epicerie"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill-surface",
+      "name": "Grille/plaque Woodfire"
+    },
+    {
+      "id": "air-fry-basket",
+      "name": "Panier Air Fry Woodfire"
+    },
+    {
+      "id": "thermometer",
+      "name": "Thermomètre/sonde à cœur"
+    },
+    {
+      "id": "saucepan",
+      "name": "Petite casserole"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole pour les pommes de terre"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 petite dose"
+    }
+  ],
+  "steps": [
+    {
+      "id": "season-beef",
+      "component": "beef",
+      "title": "Assaisonner le bœuf",
+      "summary": "Sel · poivre · très léger film d’huile",
+      "durationMin": 5,
+      "resources": [],
+      "details": [
+        "Si la côte vient du congélateur, vérifier qu’elle est complètement décongelée. Ne pas démarrer un fumage basse température avec un cœur gelé ; poursuivre la décongélation au réfrigérateur ou décongeler par une méthode sûre puis cuire immédiatement.",
+        "Éponger {{use:beef-meat}} de bœuf puis répartir {{use:beef-salt-use}} de sel et {{use:beef-pepper}} de poivre.",
+        "Appliquer au maximum {{use:beef-oil}} d’huile neutre, uniquement comme très léger film si la surface est sèche."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Pièce uniformément assaisonnée"
+      },
+      "ingredientUsage": [
+        {
+          "id": "beef-meat",
+          "ingredientId": "beef"
+        },
+        {
+          "id": "beef-salt-use",
+          "ingredientId": "beef-salt"
+        },
+        {
+          "id": "beef-pepper",
+          "ingredientId": "black-pepper"
+        },
+        {
+          "id": "beef-oil",
+          "ingredientId": "neutral-oil"
+        }
+      ]
+    },
+    {
+      "id": "temper-beef",
+      "component": "beef",
+      "title": "Laisser tempérer le bœuf",
+      "summary": "30 min · sonde en place",
+      "durationMin": 30,
+      "dependencies": [
+        {
+          "stepId": "season-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "passive"
+      ],
+      "details": [
+        "Laisser la pièce hors du réfrigérateur environ 30 min.",
+        "Placer la sonde au centre de la zone la plus épaisse."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "30 min de tempérage et sonde correctement placée"
+      }
+    },
+    {
+      "id": "parboil-potatoes",
+      "component": "potatoes",
+      "title": "Précuire les grenailles",
+      "summary": "8 à 10 min à l’eau",
+      "durationRangeMin": [
+        8,
+        10
+      ],
+      "durationPlanMin": 9,
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Cuire dans l’eau salée jusqu’à presque tendres, puis égoutter et laisser sécher à la vapeur."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Presque tendres mais assez fermes pour rester intactes"
+      }
+    },
+    {
+      "id": "season-potatoes",
+      "component": "potatoes",
+      "title": "Assaisonner les grenailles",
+      "summary": "Huile · paprika fumé",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "parboil-potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Mélanger {{use:pot-potatoes}} de grenailles avec {{use:pot-oil}} d’huile d’olive, {{use:pot-salt}} de sel et {{use:pot-paprika}} de paprika fumé."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Pommes de terre assaisonnées"
+      },
+      "ingredientUsage": [
+        {
+          "id": "pot-potatoes",
+          "ingredientId": "potatoes"
+        },
+        {
+          "id": "pot-oil",
+          "ingredientId": "olive-oil"
+        },
+        {
+          "id": "pot-salt",
+          "ingredientId": "potato-salt"
+        },
+        {
+          "id": "pot-paprika",
+          "ingredientId": "smoked-paprika"
+        }
+      ]
+    },
+    {
+      "id": "preheat-smoker",
+      "component": "beef",
+      "title": "Préchauffer le Woodfire",
+      "summary": "SMOKER 120 °C · pellets",
+      "durationMin": 10,
+      "resources": [
+        "woodfire"
+      ],
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 120,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "temperatureRangeC": [
+          115,
+          125
+        ],
+        "placement": "Grille en place, appareil vide."
+      },
+      "details": [
+        "Mode SMOKER à 120 °C, fumée activée, pellets chargés."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Woodfire stabilisé"
+      }
+    },
+    {
+      "id": "smoke-beef",
+      "component": "beef",
+      "title": "Fumer doucement le bœuf",
+      "summary": "SMOKER 120 °C · étape intermédiaire 52–55 °C",
+      "durationRangeMin": [
+        45,
+        95
+      ],
+      "durationPlanMin": 65,
+      "dependencies": [
+        {
+          "stepId": "temper-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "preheat-smoker",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 120,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "temperatureRangeC": [
+          115,
+          125
+        ],
+        "placement": "Pièce directement sur la grille."
+      },
+      "details": [
+        "Fumer jusqu’à environ 52–55 °C au centre avant la saisie finale.",
+        "Cette température est un jalon intermédiaire: la pièce n’est pas encore au critère final de service.",
+        "Le temps dépend fortement de l’épaisseur et de la température initiale.",
+        "Retour d’essai du 10 décembre : départ mesuré à 0 °C, puis 7 °C après 25 min et 36 °C avant la suite. Ces observations ne valident pas la sécurité du fumage surgelé et ne garantissent pas la durée. Prévoir une marge avec une pièce décongelée très froide et suivre la sonde."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Centre autour de 52–55 °C et surface sèche/fumée, prêt pour la saisie"
+      }
+    },
+    {
+      "id": "hold-beef",
+      "component": "beef",
+      "title": "Faire patienter le bœuf",
+      "summary": "Repos court pendant les pommes de terre",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "smoke-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "passive"
+      ],
+      "details": [
+        "Déposer sur une grille ou un plat, sans couvrir hermétiquement.",
+        "Ce repos permet de libérer le Woodfire pour les pommes de terre avant la saisie."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos court effectué"
+      }
+    },
+    {
+      "id": "airfry-potatoes",
+      "component": "potatoes",
+      "title": "Croustiller les grenailles",
+      "summary": "AIR FRY 205 °C · 16 à 20 min",
+      "durationRangeMin": [
+        16,
+        20
+      ],
+      "durationPlanMin": 18,
+      "dependencies": [
+        {
+          "stepId": "season-potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "smoke-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 205,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "temperatureRangeC": [
+          200,
+          210
+        ],
+        "placement": "Panier Air Fry, couche aussi aérée que possible."
+      },
+      "details": [
+        "Installer le panier Air Fry après le fumage du bœuf.",
+        "Secouer à mi-cuisson et pousser jusqu’à une croûte nette."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Grenailles dorées et croustillantes"
+      }
+    },
+    {
+      "id": "make-pepper-sauce",
+      "component": "pepper-sauce",
+      "title": "Préparer la sauce au poivre",
+      "summary": "Bouillon · crème · poivre · sans alcool",
+      "durationMin": 15,
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Faire suer {{use:pepper-shallot}} d’échalotes finement ciselées dans {{use:pepper-butter}} de beurre sans coloration forte.",
+        "Ajouter {{use:pepper-pepper}} de poivre concassé puis {{use:pepper-stock}} de bouillon; réduire environ de moitié.",
+        "Ajouter {{use:pepper-cream}} de crème et {{use:pepper-mustard}} de moutarde, puis réduire jusqu’à texture nappante. Ajuster le sel après dégustation."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce nappante, poivrée et équilibrée"
+      },
+      "ingredientUsage": [
+        {
+          "id": "pepper-shallot",
+          "ingredientId": "shallot"
+        },
+        {
+          "id": "pepper-butter",
+          "ingredientId": "butter"
+        },
+        {
+          "id": "pepper-stock",
+          "ingredientId": "beef-stock"
+        },
+        {
+          "id": "pepper-cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "pepper-pepper",
+          "ingredientId": "peppercorns"
+        },
+        {
+          "id": "pepper-mustard",
+          "ingredientId": "mustard"
+        }
+      ]
+    },
+    {
+      "id": "preheat-grill",
+      "component": "beef",
+      "title": "Monter le Woodfire pour la saisie",
+      "summary": "GRILL 260 °C · très chaud",
+      "durationMin": 8,
+      "dependencies": [
+        {
+          "stepId": "airfry-potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "hold-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "woodfire": {
+        "mode": "GRILL",
+        "temperatureC": 260,
+        "smoke": false,
+        "pellets": false,
+        "support": "grill_surface",
+        "covered": false,
+        "temperatureRangeC": [
+          250,
+          260
+        ],
+        "placement": "Remettre la grille/plaque et préchauffer à très haute température."
+      },
+      "details": [
+        "Retirer le panier Air Fry et remettre la surface de grill.",
+        "Laisser la surface devenir très chaude avant de remettre le bœuf."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Surface de grill très chaude"
+      }
+    },
+    {
+      "id": "sear-beef",
+      "component": "beef",
+      "title": "Saisir le bœuf",
+      "summary": "GRILL 260 °C · atteindre 63 °C",
+      "durationRangeMin": [
+        4,
+        8
+      ],
+      "durationPlanMin": 6,
+      "dependencies": [
+        {
+          "stepId": "preheat-grill",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "woodfire": {
+        "mode": "GRILL",
+        "temperatureC": 260,
+        "smoke": false,
+        "pellets": false,
+        "support": "grill_surface",
+        "covered": false,
+        "temperatureRangeC": [
+          250,
+          260
+        ],
+        "placement": "Saisir directement sur la grille/plaque, retourner pour colorer les faces."
+      },
+      "details": [
+        "Saisir rapidement en retournant pour obtenir une croûte brune sans brûler.",
+        "Contrôler au centre; la température finale est prioritaire sur le temps annoncé."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "63 °C à cœur au point le plus froid"
+      },
+      "recheck": {
+        "notReadyMin": 2
+      }
+    },
+    {
+      "id": "rest-beef",
+      "component": "beef",
+      "title": "Laisser reposer le bœuf",
+      "summary": "5 min minimum",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "sear-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "passive"
+      ],
+      "details": [
+        "Laisser reposer au moins 5 min avant de trancher; ne pas enfermer hermétiquement."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos d’au moins 5 min effectué"
+      }
+    },
+    {
+      "id": "plate",
+      "component": "meal",
+      "title": "Trancher et dresser",
+      "summary": "Bœuf · grenailles · sauce au poivre",
+      "durationMin": 6,
+      "dependencies": [
+        {
+          "stepId": "rest-beef",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "airfry-potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "make-pepper-sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Trancher le bœuf contre les fibres.",
+        "Servir avec les grenailles et la sauce au poivre à part ou nappée légèrement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "À table",
+      "summary": "Servir chaud",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "plan": {
+        "anchor": "serve"
+      },
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}

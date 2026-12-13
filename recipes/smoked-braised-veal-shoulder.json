@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "id": "smoked-braised-veal-shoulder",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Palette de veau fumée puis confite",
+  "description": "Palette marinée, fumée puis rôtie à couvert ; tendreté prioritaire et finition Air Fry courte. Marinade reconstituée.",
+  "heroImage": null,
+  "tags": [
+    "veau",
+    "fumé",
+    "cuisson longue"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 25,
+    "elapsedRangeMin": [
+      180,
+      285
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 63,
+    "guidanceId": "FS-USDA-WHOLE-CUT-63C-3MIN"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Palette de veau fumée puis confite",
+      "ingredientIds": [
+        "veal",
+        "olive",
+        "mustard",
+        "soy",
+        "honey",
+        "garlic",
+        "paprika",
+        "pepper",
+        "salt",
+        "potatoes",
+        "carrots",
+        "side-oil"
+      ],
+      "stepIds": [
+        "season",
+        "preheat",
+        "smoke",
+        "braise",
+        "sides",
+        "finish",
+        "rest"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "veal",
+      "name": "Palette de veau",
+      "quantity": 1500,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "olive",
+      "name": "Huile d’olive",
+      "quantity": 25,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "quantity": 25,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "soy",
+      "name": "Sauce soja",
+      "quantity": 20,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "honey",
+      "name": "Miel",
+      "quantity": 20,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika fumé doux",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 6,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Pommes de terre",
+      "quantity": 750,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "carrots",
+      "name": "Carottes",
+      "quantity": 400,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "side-oil",
+      "name": "Huile d’olive pour légumes",
+      "quantity": 20,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 dose"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "season",
+      "component": "main",
+      "title": "Préparer la marinade",
+      "summary": "Palette enrobée",
+      "durationMin": 10,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Mélanger {{use:olive}} d’huile, {{use:mustard}} de moutarde, {{use:soy}} de soja, {{use:honey}} de miel, {{use:garlic}} d’ail, {{use:paprika}} de paprika, {{use:pepper}} de poivre et {{use:salt}} de sel. Enrober {{use:veal}} de palette décongelée ; réserver au froid jusqu’au préchauffage."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Palette enrobée"
+      },
+      "ingredientUsage": [
+        {
+          "id": "olive",
+          "ingredientId": "olive"
+        },
+        {
+          "id": "mustard",
+          "ingredientId": "mustard"
+        },
+        {
+          "id": "soy",
+          "ingredientId": "soy"
+        },
+        {
+          "id": "honey",
+          "ingredientId": "honey"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "paprika",
+          "ingredientId": "paprika"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "veal",
+          "ingredientId": "veal"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "SMOKER 125 °C · Fumoir prêt",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Charger les pellets et stabiliser."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Fumoir prêt"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "smoke",
+      "component": "main",
+      "title": "Fumer",
+      "summary": "SMOKER 125 °C · Surface fumée",
+      "durationRangeMin": [
+        45,
+        75
+      ],
+      "durationPlanMin": 60,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Fumer directement sur la grille, sans chercher la température finale durant cette phase."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Surface fumée"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "braise",
+      "component": "main",
+      "title": "Confire à couvert",
+      "summary": "BAKE ROAST 180 °C · Au moins 63 °C et sonde pénétrant facilement",
+      "durationRangeMin": [
+        90,
+        150
+      ],
+      "durationPlanMin": 120,
+      "dependencies": [
+        {
+          "stepId": "smoke",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Transférer immédiatement dans le plat avec la marinade résiduelle qui sera cuite avec la viande, sans liquide ajouté au départ. Contrôler dès 60 min : lors de l’essai du 26 septembre, elle était tendre à 71 °C. Ne pas pousser systématiquement à 95 °C. Ajouter de l’eau chaude si le fond sèche."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Au moins 63 °C et sonde pénétrant facilement"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 180,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": true,
+        "placement": "Plat ajusté, aluminium ou couvercle étanche."
+      },
+      "recheck": {
+        "notReadyMin": 10
+      }
+    },
+    {
+      "id": "sides",
+      "component": "main",
+      "title": "Cuire les légumes",
+      "summary": "Légumes tendres",
+      "durationMin": 25,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Couper {{use:potatoes}} de pommes de terre et {{use:carrots}} de carottes ; cuire à l’eau ou vapeur, égoutter et ajouter {{use:side-oil}} d’huile."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Légumes tendres"
+      },
+      "ingredientUsage": [
+        {
+          "id": "potatoes",
+          "ingredientId": "potatoes"
+        },
+        {
+          "id": "carrots",
+          "ingredientId": "carrots"
+        },
+        {
+          "id": "side-oil",
+          "ingredientId": "side-oil"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "component": "main",
+      "title": "Dorer la palette",
+      "summary": "AIR FRY 200 °C · Surface dorée sans dessèchement",
+      "durationRangeMin": [
+        3,
+        5
+      ],
+      "durationPlanMin": 4,
+      "dependencies": [
+        {
+          "stepId": "braise",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Découvrir et dorer brièvement ; écourter si déjà suffisamment colorée. Si prête en avance, maintenir couverte et chaude plutôt que poursuivre."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Surface dorée sans dessèchement"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 200,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "Plat découvert."
+      }
+    },
+    {
+      "id": "rest",
+      "component": "main",
+      "title": "Repos et dressage",
+      "summary": "Repos ≥ 10 min",
+      "durationRangeMin": [
+        10,
+        15
+      ],
+      "durationPlanMin": 13,
+      "dependencies": [
+        {
+          "stepId": "finish",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sides",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser reposer puis servir avec légumes et jus."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos ≥ 10 min"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "rest",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}

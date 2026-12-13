@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "id": "smoked-pork-rendang",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Porc fumé façon rendang, riz jasmin",
+  "description": "Épaule de porc fumée puis confite dans une sauce coco aux épices, réduite jusqu’à nappante. Adaptation non traditionnelle du rendang.",
+  "heroImage": null,
+  "tags": [
+    "porc",
+    "fumé",
+    "asiatique",
+    "cuisson longue"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 40,
+    "elapsedRangeMin": [
+      270,
+      390
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 95,
+    "guidanceId": "CULINARY-COLLAGEN-TENDERNESS"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Porc fumé façon rendang, riz jasmin",
+      "ingredientIds": [
+        "pork",
+        "coconut",
+        "shallot",
+        "ginger",
+        "garlic",
+        "coriander",
+        "cumin",
+        "turmeric",
+        "lemongrass",
+        "chilli",
+        "salt",
+        "soy",
+        "sugar",
+        "lime",
+        "oil",
+        "rice"
+      ],
+      "stepIds": [
+        "prep",
+        "preheat",
+        "smoke",
+        "sauce",
+        "braise",
+        "rice",
+        "reduce",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "pork",
+      "name": "Épaule de porc",
+      "quantity": 1500,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "coconut",
+      "name": "Lait de coco entier",
+      "quantity": 400,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "shallot",
+      "name": "Échalotes",
+      "quantity": 150,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "ginger",
+      "name": "Gingembre frais",
+      "quantity": 25,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "coriander",
+      "name": "Coriandre moulue",
+      "quantity": 8,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cumin",
+      "name": "Cumin moulu",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "turmeric",
+      "name": "Curcuma",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "lemongrass",
+      "name": "Citronnelle",
+      "quantity": 20,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "chilli",
+      "name": "Piment",
+      "quantity": {
+        "min": 1,
+        "max": 4
+      },
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      },
+      "optional": true
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 12,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "soy",
+      "name": "Sauce soja",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "sugar",
+      "name": "Cassonade",
+      "quantity": 12,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "lime",
+      "name": "Citron vert",
+      "quantity": 1,
+      "unit": "piece",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "rice",
+      "name": "Riz jasmin cru",
+      "quantity": 300,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 dose"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "component": "main",
+      "title": "Préparer porc et pâte d’épices",
+      "summary": "Porc et pâte prêts",
+      "durationMin": 15,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Couper {{use:pork}} en morceaux de 5–7 cm, saler avec {{use:salt}}. Mixer {{use:shallot}}, {{use:ginger}}, {{use:garlic}}, {{use:coriander}}, {{use:cumin}}, {{use:turmeric}}, {{use:lemongrass}}, éventuellement {{use:chilli}} avec une partie de {{use:oil}} d’huile."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Porc et pâte prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "pork",
+          "ingredientId": "pork"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "shallot",
+          "ingredientId": "shallot"
+        },
+        {
+          "id": "ginger",
+          "ingredientId": "ginger"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "coriander",
+          "ingredientId": "coriander"
+        },
+        {
+          "id": "cumin",
+          "ingredientId": "cumin"
+        },
+        {
+          "id": "turmeric",
+          "ingredientId": "turmeric"
+        },
+        {
+          "id": "lemongrass",
+          "ingredientId": "lemongrass"
+        },
+        {
+          "id": "chilli",
+          "ingredientId": "chilli"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "SMOKER 125 °C · Fumoir prêt",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Charger les pellets et stabiliser."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Fumoir prêt"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "smoke",
+      "component": "main",
+      "title": "Fumer le porc",
+      "summary": "SMOKER 125 °C · Surface fumée",
+      "durationRangeMin": [
+        60,
+        90
+      ],
+      "durationPlanMin": 75,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Fumer les morceaux espacés directement sur la grille jusqu’à coloration."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Surface fumée"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "sauce",
+      "component": "main",
+      "title": "Faire revenir les épices",
+      "summary": "Sauce parfumée et frémissante",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Faire revenir la pâte dans le reste d’huile sans brûler, ajouter {{use:coconut}} de coco, {{use:soy}} de soja, {{use:sugar}} de cassonade et faire frémir."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce parfumée et frémissante"
+      },
+      "ingredientUsage": [
+        {
+          "id": "coconut",
+          "ingredientId": "coconut"
+        },
+        {
+          "id": "soy",
+          "ingredientId": "soy"
+        },
+        {
+          "id": "sugar",
+          "ingredientId": "sugar"
+        }
+      ]
+    },
+    {
+      "id": "braise",
+      "component": "main",
+      "title": "Confire dans la coco",
+      "summary": "BAKE ROAST 155 °C · Porc très tendre",
+      "durationRangeMin": [
+        150,
+        210
+      ],
+      "durationPlanMin": 180,
+      "dependencies": [
+        {
+          "stepId": "smoke",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Transférer immédiatement le porc fumé dans la sauce chaude, viande partiellement immergée, couvrir. Contrôler dès 2 h 30, repère 93–96 °C ; ajouter un peu d’eau chaude si nécessaire."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Porc très tendre"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 155,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": true,
+        "placement": "Plat ajusté, aluminium ou couvercle étanche."
+      },
+      "recheck": {
+        "notReadyMin": 15
+      }
+    },
+    {
+      "id": "rice",
+      "component": "main",
+      "title": "Cuire le riz",
+      "summary": "Riz tendre",
+      "durationRangeMin": [
+        15,
+        20
+      ],
+      "durationPlanMin": 18,
+      "dependencies": [
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Cuire {{use:rice}} selon le paquet, garder couvert et chaud."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Riz tendre"
+      },
+      "ingredientUsage": [
+        {
+          "id": "rice",
+          "ingredientId": "rice"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "component": "main",
+      "title": "Réduire à découvert",
+      "summary": "BAKE ROAST 175 °C · Sauce concentrée, viande nappée",
+      "durationRangeMin": [
+        15,
+        30
+      ],
+      "durationPlanMin": 23,
+      "dependencies": [
+        {
+          "stepId": "braise",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Découvrir, remuer toutes les 5–10 min jusqu’à sauce épaisse qui adhère à la viande, sans brûler la coco. Presser {{use:lime}} de citron vert et rectifier l’équilibre."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce concentrée, viande nappée"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 175,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "Plat découvert au centre de la grille."
+      },
+      "recheck": {
+        "notReadyMin": 5
+      },
+      "ingredientUsage": [
+        {
+          "id": "lime",
+          "ingredientId": "lime"
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Dresser",
+      "summary": "Repas dressé",
+      "durationMin": 3,
+      "dependencies": [
+        {
+          "stepId": "rice",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "reduce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir avec riz et sauce généreuse."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}

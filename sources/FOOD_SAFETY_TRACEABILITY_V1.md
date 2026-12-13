@@ -49,3 +49,23 @@ Recheck the relevant authority before merging any change that:
 - adds a cooling, refrigeration, thawing, hot-holding or reheating limit;
 - changes the reuse/disposal rule for a raw marinade;
 - promotes the application beyond personal household use.
+
+
+## Addendum — 2026-12-13
+
+Temperature minima rechecked against [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- `smoked-pulled-chuck-burgers-bao`: `CULINARY-COLLAGEN-TENDERNESS` (95 °C). Culinary target, tenderness authoritative.
+- `smoked-braised-veal-shoulder`: `FS-USDA-WHOLE-CUT-63C-3MIN` (63 °C).
+- `thai-zucchini-chicken-gratin-v2`: `FS-USDA-POULTRY-74C` (74 °C).
+- `thai-butternut-chicken-gratin`: `FS-USDA-POULTRY-74C` (74 °C).
+- `pulled-pork-tartiflette`: `CULINARY-COLLAGEN-TENDERNESS` (95 °C). Culinary target, tenderness authoritative.
+- `air-fry-rib-steak`: `FS-USDA-WHOLE-CUT-63C-3MIN` (63 °C).
+- `nasi-goreng-chicken`: `FS-USDA-POULTRY-74C` (74 °C).
+- `creamy-mushroom-chicken-rice`: `FS-USDA-POULTRY-74C` (74 °C).
+- `crispy-fish-tacos-slaw`: `FS-USDA-FISH-63C` (63 °C).
+- `smoked-pork-shank-apple-mustard`: `CULINARY-COLLAGEN-TENDERNESS` (94 °C). Culinary target, tenderness authoritative.
+- `smoked-pork-rendang`: `CULINARY-COLLAGEN-TENDERNESS` (95 °C). Culinary target, tenderness authoritative.
+
+- `nasi-goreng-chicken`: `FS-FSA-RICE-COOL-REHEAT`; same cold-rice handling as `egg-fried-rice`. [FSA cooking guidance](https://www.food.gov.uk/safety-hygiene/cooking-your-food).
+- `reverse-sear-beef-potatoes-pepper-sauce`: partially frozen cook recorded only as an observation. Fully thaw before smoking/grilling. [USDA thawing guidance](https://ask.fsis.usda.gov/article/How-do-you-thaw-food-safely), [USDA grilling frozen meat](https://ask.fsis.usda.gov/article/Can-you-grill-frozen-meat-or-poultry).
+- Paleron leftovers: refrigerate within 2 h in shallow containers, reheat to 74 °C; [FoodSafety.gov chill guidance](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "air-fry-rib-steak",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Côte de bœuf 100 % Air Fry — variante expérimentale",
+  "description": "Côte de bœuf entièrement décongelée, cuisson ventilée puis finition plus chaude dans le panier Air Fry. À comparer au reverse-sear.",
+  "heroImage": null,
+  "tags": [
+    "bœuf",
+    "air fry",
+    "température",
+    "rapide"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 2,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 15,
+    "elapsedRangeMin": [
+      35,
+      60
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 63,
+    "guidanceId": "FS-USDA-WHOLE-CUT-63C-3MIN"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Côte de bœuf 100 % Air Fry — variante expérimentale",
+      "ingredientIds": [
+        "beef",
+        "salt",
+        "pepper",
+        "oil",
+        "butter",
+        "salad",
+        "olive",
+        "vinegar"
+      ],
+      "stepIds": [
+        "prep",
+        "preheat",
+        "cook",
+        "finish",
+        "rest"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "beef",
+      "name": "Côte de bœuf épaisse (4–6 cm)",
+      "quantity": 900,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 8,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 5,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "butter",
+      "name": "Beurre",
+      "quantity": 20,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salad",
+      "name": "Salade verte",
+      "quantity": 150,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "olive",
+      "name": "Huile d’olive",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinaigre de cidre",
+      "quantity": 8,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "basket",
+      "name": "Panier Air Fry"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "component": "main",
+      "title": "Sécher et assaisonner",
+      "summary": "Surface sèche, sonde en place",
+      "durationMin": 5,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Éponger {{use:beef}} de côte complètement décongelée, répartir {{use:salt}} de sel, {{use:pepper}} de poivre et un film de {{use:oil}} d’huile. Sonde au point le plus épais sans toucher l’os."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Surface sèche, sonde en place"
+      },
+      "ingredientUsage": [
+        {
+          "id": "beef",
+          "ingredientId": "beef"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "AIR FRY 180 °C · Panier chaud",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Préchauffer panier vide, fumée désactivée."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Panier chaud"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 180,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "cook",
+      "component": "main",
+      "title": "Cuire en convection",
+      "summary": "AIR FRY 180 °C · Surface sèche, cœur 50–55 °C",
+      "durationRangeMin": [
+        15,
+        30
+      ],
+      "durationPlanMin": 23,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Retourner à mi-cuisson. Passer à la finition autour de 50–55 °C, ou plus tôt si la surface brunit déjà. Ce jalon n’est pas le critère final de sécurité."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Surface sèche, cœur 50–55 °C"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 180,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      },
+      "recheck": {
+        "notReadyMin": 3
+      }
+    },
+    {
+      "id": "finish",
+      "component": "main",
+      "title": "Finir à haute température",
+      "summary": "AIR FRY 210 °C · Au moins 63 °C au point le plus froid",
+      "durationRangeMin": [
+        4,
+        10
+      ],
+      "durationPlanMin": 7,
+      "dependencies": [
+        {
+          "stepId": "cook",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Monter à 210 °C au maximum autorisé par le modèle, retourner pour dorer les deux faces. Contrôler fréquemment la température ; si croûte déjà forte, réduire la consigne pour finir à cœur."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "Au moins 63 °C au point le plus froid"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 210,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      },
+      "recheck": {
+        "notReadyMin": 2
+      }
+    },
+    {
+      "id": "rest",
+      "component": "main",
+      "title": "Repos et salade",
+      "summary": "Repos ≥ 5 min",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "finish",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser reposer avec {{use:butter}} de beurre. Assaisonner {{use:salad}} de salade avec {{use:olive}} d’huile et {{use:vinegar}} de vinaigre, trancher contre les fibres."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos ≥ 5 min"
+      },
+      "ingredientUsage": [
+        {
+          "id": "butter",
+          "ingredientId": "butter"
+        },
+        {
+          "id": "salad",
+          "ingredientId": "salad"
+        },
+        {
+          "id": "olive",
+          "ingredientId": "olive"
+        },
+        {
+          "id": "vinegar",
+          "ingredientId": "vinegar"
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "rest",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}

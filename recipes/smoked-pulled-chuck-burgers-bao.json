@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "id": "smoked-pulled-chuck-burgers-bao",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Burgers et baos de paleron effiloché fumé",
+  "description": "Paleron fumé brièvement, braisé et enrobé de jus puis de sauce BBQ miel-soja, pour buns ou baos.",
+  "heroImage": null,
+  "tags": [
+    "bœuf",
+    "fumé",
+    "cuisson longue",
+    "repas à assembler"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 35,
+    "elapsedRangeMin": [
+      300,
+      450
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 95,
+    "guidanceId": "CULINARY-COLLAGEN-TENDERNESS"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Burgers et baos de paleron effiloché fumé",
+      "ingredientIds": [
+        "beef",
+        "salt",
+        "pepper",
+        "paprika",
+        "garlic",
+        "onion-powder",
+        "sugar",
+        "onion",
+        "stock",
+        "worcestershire",
+        "vinegar",
+        "bbq",
+        "honey",
+        "soy",
+        "buns",
+        "slaw",
+        "pickles",
+        "mayo"
+      ],
+      "stepIds": [
+        "rub",
+        "preheat",
+        "smoke",
+        "liquid",
+        "braise",
+        "sauce",
+        "pull",
+        "assemble"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "beef",
+      "name": "Paleron de bœuf",
+      "quantity": 1400,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 12,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika doux",
+      "quantity": 9,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion-powder",
+      "name": "Oignon semoule",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "sugar",
+      "name": "Cassonade",
+      "quantity": 22,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion",
+      "name": "Oignons",
+      "quantity": 220,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Bouillon de bœuf",
+      "quantity": {
+        "min": 100,
+        "max": 150
+      },
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "worcestershire",
+      "name": "Worcestershire",
+      "quantity": 25,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinaigre de cidre",
+      "quantity": 20,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "bbq",
+      "name": "Sauce BBQ douce",
+      "quantity": 160,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "honey",
+      "name": "Miel",
+      "quantity": 28,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "soy",
+      "name": "Sauce soja",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "buns",
+      "name": "Buns burger ou pains bao au choix",
+      "quantity": 8,
+      "unit": "piece",
+      "category": "boulangerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "slaw",
+      "name": "Chou et carottes émincés",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pickles",
+      "name": "Cornichons",
+      "quantity": 80,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mayo",
+      "name": "Mayonnaise",
+      "quantity": 60,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 dose"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    },
+    {
+      "id": "steamer",
+      "name": "Panier vapeur si baos",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "rub",
+      "component": "main",
+      "title": "Assaisonner",
+      "summary": "Paleron assaisonné",
+      "durationMin": 10,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Éponger {{use:beef}} de paleron totalement décongelé. Mélanger {{use:salt}} de sel, {{use:pepper}} de poivre, {{use:paprika}} de paprika, {{use:garlic}} d’ail, {{use:onion-powder}} d’oignon semoule, {{use:sugar}} de cassonade et répartir sur toutes les faces."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Paleron assaisonné"
+      },
+      "ingredientUsage": [
+        {
+          "id": "beef",
+          "ingredientId": "beef"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "paprika",
+          "ingredientId": "paprika"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "onion-powder",
+          "ingredientId": "onion-powder"
+        },
+        {
+          "id": "sugar",
+          "ingredientId": "sugar"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer le fumoir",
+      "summary": "SMOKER 125 °C · Fumoir stabilisé",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "rub",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Charger une dose de pellets et préchauffer."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Fumoir stabilisé"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "smoke",
+      "component": "main",
+      "title": "Fumer le paleron",
+      "summary": "SMOKER 125 °C · Surface fumée et colorée",
+      "durationRangeMin": [
+        45,
+        60
+      ],
+      "durationPlanMin": 53,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Fumer directement sur la grille, tourner de 90° vers 30 min. Le fumage court correspond à la cuisson du 11 octobre."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Surface fumée et colorée"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "liquid",
+      "component": "main",
+      "title": "Préparer la braise",
+      "summary": "Plat et liquide prêts",
+      "durationMin": 8,
+      "dependencies": [
+        {
+          "stepId": "rub",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Émincer {{use:onion}} d’oignons ; mélanger {{use:stock}} de bouillon, {{use:worcestershire}} de Worcestershire et {{use:vinegar}} de vinaigre. Choisir un plat ajusté."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Plat et liquide prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "onion",
+          "ingredientId": "onion"
+        },
+        {
+          "id": "stock",
+          "ingredientId": "stock"
+        },
+        {
+          "id": "worcestershire",
+          "ingredientId": "worcestershire"
+        },
+        {
+          "id": "vinegar",
+          "ingredientId": "vinegar"
+        }
+      ]
+    },
+    {
+      "id": "braise",
+      "component": "main",
+      "title": "Braiser à couvert",
+      "summary": "BAKE ROAST 150 °C · Sonde sans résistance, fibres effilochables",
+      "durationRangeMin": [
+        210,
+        330
+      ],
+      "durationPlanMin": 270,
+      "dependencies": [
+        {
+          "stepId": "smoke",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "liquid",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Transférer immédiatement la viande chaude sur les oignons avec un fond de liquide, sans l’immerger. Sceller le plat. Contrôler dès 3 h 30 ; 93–96 °C est indicatif, la tendreté prime. Si nécessaire finir à 170 °C."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Sonde sans résistance, fibres effilochables"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 150,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": true,
+        "placement": "Plat ajusté, aluminium ou couvercle étanche."
+      },
+      "recheck": {
+        "notReadyMin": 15
+      }
+    },
+    {
+      "id": "sauce",
+      "component": "main",
+      "title": "Préparer sauce et garnitures",
+      "summary": "Sauce et crudités prêtes",
+      "durationMin": 12,
+      "dependencies": [
+        {
+          "stepId": "liquid",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Mélanger dans un bol propre {{use:bbq}} de BBQ, {{use:honey}} de miel et {{use:soy}} de soja. Préparer {{use:slaw}} de crudités, {{use:pickles}} de cornichons et {{use:mayo}} de mayonnaise à part, jamais durant la cuisson."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Sauce et crudités prêtes"
+      },
+      "ingredientUsage": [
+        {
+          "id": "bbq",
+          "ingredientId": "bbq"
+        },
+        {
+          "id": "honey",
+          "ingredientId": "honey"
+        },
+        {
+          "id": "soy",
+          "ingredientId": "soy"
+        },
+        {
+          "id": "slaw",
+          "ingredientId": "slaw"
+        },
+        {
+          "id": "pickles",
+          "ingredientId": "pickles"
+        },
+        {
+          "id": "mayo",
+          "ingredientId": "mayo"
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "component": "main",
+      "title": "Effilocher et enrober",
+      "summary": "Viande juteuse et effilochée",
+      "durationMin": 12,
+      "dependencies": [
+        {
+          "stepId": "braise",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Récupérer et dégraisser le jus. Effilocher, incorporer d’abord le jus, puis la sauce BBQ miel-soja progressivement."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Viande juteuse et effilochée"
+      }
+    },
+    {
+      "id": "assemble",
+      "component": "main",
+      "title": "Réchauffer pains et assembler",
+      "summary": "Pains garnis",
+      "durationMin": 8,
+      "dependencies": [
+        {
+          "stepId": "pull",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Réchauffer {{use:buns}} de pains selon emballage (vapeur pour baos, poêle sèche pour buns). Garnir de paleron, crudités, cornichons, mayonnaise à part."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Pains garnis"
+      },
+      "ingredientUsage": [
+        {
+          "id": "buns",
+          "ingredientId": "buns"
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "assemble",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    },
+    {
+      "id": "ahead",
+      "title": "Option cuisson la veille",
+      "timing": "J-1",
+      "details": "Après effilochage, répartir avec jus en contenants peu profonds, refroidir rapidement et réfrigérer dans les 2 h. Réchauffer à 74 °C à cœur avant service.",
+      "optional": true
+    }
+  ]
+}

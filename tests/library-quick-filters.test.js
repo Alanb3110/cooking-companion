@@ -31,7 +31,7 @@ test('tonight means at most 60 min elapsed and 30 min active prep', () => {
     assert.ok(entry.elapsedRangeMin[1] <= 60, `${entry.id}: elapsed range exceeds 60 min.`);
     assert.doesNotMatch((entry.tags || []).join(' '), /Prépa (la veille|en avance)/i, `${entry.id}: requires advance preparation.`);
   }
-  assert.deepEqual(ids('tonight'), ['egg-fried-rice', 'honey-sesame-ginger-chicken-udon']);
+  assert.deepEqual(ids('tonight'), ["egg-fried-rice","honey-sesame-ginger-chicken-udon","thai-zucchini-chicken-gratin-v2","thai-butternut-chicken-gratin","crispy-gnocchi-mushroom-spinach","air-fry-rib-steak","nasi-goreng-chicken","creamy-mushroom-chicken-rice","crispy-fish-tacos-slaw"]);
 });
 
 test('tomorrow filters distinguish a quick next-day cook from a long next-day cook', () => {
