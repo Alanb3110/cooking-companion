@@ -1,5 +1,5 @@
 const APP_VERSION = '0.3.0-rc.1';
-const CACHE_REVISION = 'cooking-companion-session-2';
+const CACHE_REVISION = 'cooking-companion-action-3';
 // Keep the historical prefix: it is an installed-PWA compatibility identifier,
 // not a product label. Changing it could strand an active cook on an old cache.
 const CACHE_PREFIX = 'woodfire-companion-';

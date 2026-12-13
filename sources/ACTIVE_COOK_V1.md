@@ -41,7 +41,7 @@ The planning header exposes an `EN COURS` card separate from `PROCHAINE ÉTAPE`.
 
 If one or more tasks are active, the Woodfire task is prioritised when present. Its exact structured configuration is shown together with actual start and indicative end. Parallel work may remain active simultaneously.
 
-The next-action selector excludes timed tasks already in progress. A pending recheck remains actionable and may therefore become the next action.
+For active work the next action is a manual completion check at the expected end, or at the pending recheck deadline if present. Independent tasks may come first. The next-action card shows the completion criterion when the check is due. Upcoming steps wait for actual prerequisite starts or completions according to their relation, and for release of an occupied Woodfire. Manual checklist corrections remain available.
 
 ## Absolute serving date
 An active cook stores `targetServingAt` as an absolute date/time, not only a clock string such as `05:30`.
@@ -71,7 +71,7 @@ Normal meaning:
 
 **The next actionable upcoming step is delayed by this amount.**
 
-Already-active timed work is not selected as a normal upcoming action. If the next action is an observation recheck, the buttons move only that deadline.
+For a completion check or recheck the delay moves its deadline and feeds the new expectation into replanning. The actual start remains fixed.
 
 ## Propagation rules
 After an actual start, completion, recheck expectation or explicit delay:
