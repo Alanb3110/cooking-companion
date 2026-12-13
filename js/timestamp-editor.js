@@ -1,6 +1,5 @@
-import { editLatestObservationTimestamp, latestObservationForStep } from './observations.js';
+import { latestObservationForStep } from './observations.js';
 import { plannedDurationMin } from './planner.js';
-import { editStepTimestamps, loadSessionState, saveSessionState } from './session.js';
 
 function toLocalInputValue(value) {
   if (!value) return '';
@@ -46,25 +45,20 @@ function createField(labelText, value, enabled = true) {
   input.type = 'datetime-local';
   input.step = '60';
   input.value = toLocalInputValue(value);
+  input.defaultValue = input.value;
   input.disabled = !enabled;
   label.append(text, input);
   return { label, input };
 }
 
-function enhanceCard(card, state) {
-  if (card.dataset.timestampEditor === '1') return;
-  const stepId = card.dataset.taskId;
-  if (!stepId) return;
+export function renderTimestampEditor(detail, step, state, onSave) {
+  const stepId = step.id;
   const startedAt = state.started?.[stepId] || null;
   const completedAt = state.completed?.[stepId] || null;
   const latestObservation = latestObservationForStep(state.observations || [], stepId);
   if (!startedAt && !completedAt && !latestObservation) return;
 
-  const detail = card.querySelector('.task-detail');
-  if (!detail) return;
-  card.dataset.timestampEditor = '1';
-
-  const step = state.recipeSnapshot?.steps?.find(item => item.id === stepId) || null;
+  ensureStyles();
   const instantObservationCheckpoint = Boolean(latestObservation && step && plannedDurationMin(step) === 0);
 
   const editor = document.createElement('section');
@@ -111,32 +105,15 @@ function enhanceCard(card, state) {
 
   save.addEventListener('click', () => {
     try {
-      let next = loadSessionState();
-      if (startField || endField) {
-        next = editStepTimestamps(next, stepId, {
-          startedAt: startField ? localInputToDate(startField.input.value) : undefined,
-          completedAt: endField ? localInputToDate(endField.input.value) : undefined
-        });
-      }
-      if (observationField) {
-        const edited = editLatestObservationTimestamp({
-          observations: next.observations,
-          rechecks: next.rechecks,
-          started: next.started,
-          completed: next.completed
-        }, stepId, localInputToDate(observationField.input.value));
-        next = {
-          ...next,
-          observations: edited.observations,
-          rechecks: edited.rechecks,
-          started: edited.started,
-          completed: edited.completed
-        };
-      }
-      saveSessionState(next);
-      message.classList.remove('error');
-      message.textContent = 'Enregistré · recalcul du planning…';
-      window.setTimeout(() => window.location.reload(), 120);
+      const changedTime = field => {
+        if (!field || field.input.value === field.input.defaultValue) return undefined;
+        return localInputToDate(field.input.value);
+      };
+      onSave({
+        startedAt: changedTime(startField),
+        completedAt: changedTime(endField),
+        observedAt: changedTime(observationField)
+      });
     } catch (error) {
       message.classList.add('error');
       message.textContent = error.message || 'Impossible d’enregistrer ces heures.';
@@ -146,19 +123,3 @@ function enhanceCard(card, state) {
   editor.append(heading, fields, actions);
   detail.appendChild(editor);
 }
-
-function enhanceVisibleTasks() {
-  const state = loadSessionState();
-  document.querySelectorAll('.task-card[data-task-id]').forEach(card => enhanceCard(card, state));
-}
-
-export function initTimestampEditor() {
-  ensureStyles();
-  enhanceVisibleTasks();
-  const observer = new MutationObserver(() => enhanceVisibleTasks());
-  const list = document.getElementById('taskList');
-  if (list) observer.observe(list, { childList: true, subtree: true });
-  else observer.observe(document.body, { childList: true, subtree: true });
-}
-
-initTimestampEditor();

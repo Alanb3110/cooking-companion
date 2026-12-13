@@ -22,6 +22,7 @@ import {
   snapshotRecipe,
   stepLifecycle
 } from './js/session.js';
+import { renderTimestampEditor } from './js/timestamp-editor.js';
 import { createTemperatureController } from './js/temperature-ui.js';
 import { defaultTemperatureTarget, temperatureTrackingEnabled } from './js/temperature.js';
 
@@ -36,6 +37,29 @@ let configServings = 4;
 let configMealTime = '20:00';
 const initialSessionRead = readSessionState();
 let state = repairLoadedSession(initialSessionRead.state);
+let savedSession = initialSessionRead.raw;
+const navigationKey = 'cooking-companion-navigation';
+
+function rememberNavigation() {
+  try {
+    const { sessionId, activeTab, view } = state;
+    sessionStorage.setItem(navigationKey, JSON.stringify({ sessionId, activeTab, view }));
+  } catch {
+    // Navigation is optional when browser storage is restricted.
+  }
+}
+
+function restoreNavigation() {
+  try {
+    const navigation = JSON.parse(sessionStorage.getItem(navigationKey));
+    if (state.sessionId && navigation?.sessionId === state.sessionId) {
+      state.view = navigation.view;
+      state.activeTab = navigation.activeTab;
+    }
+  } catch {
+    // Fall back to the last saved session view.
+  }
+}
 
 const $ = id => document.getElementById(id);
 const appError = $('appError');
@@ -106,8 +130,7 @@ const temperatureController = createTemperatureController({
   getState: () => state,
   getDefaultTarget: () => defaultTemperatureTarget(recipe) ?? 93,
   commit: () => {
-    saveState();
-    activeCookController.syncJournal();
+    if (saveState()) activeCookController.syncJournal();
   },
   formatTime,
   confirmAction: message => confirm(message)
@@ -129,11 +152,20 @@ function repairLoadedSession(value) {
 
 function saveState() {
   try {
-    saveSessionState(state);
+    savedSession = saveSessionState(state, undefined, savedSession);
     return true;
   } catch (error) {
     console.error('Session persistence failed:', error);
     showError(error.message || 'Impossible d’enregistrer la cuisson sur cet appareil.');
+    if (error.code === 'conflict') {
+      const reload = document.createElement('button');
+      reload.type = 'button';
+      reload.className = 'secondary-btn';
+      reload.textContent = 'Recharger la cuisson';
+      reload.onclick = () => window.location.reload();
+      appError.append(' ', reload);
+      appError.scrollIntoView({ block: 'center' });
+    }
     return false;
   }
 }
@@ -158,7 +190,7 @@ function showView(name, persist = true) {
   cookView.hidden = name !== 'cook';
   if (persist) {
     state.view = name;
-    saveState();
+    rememberNavigation();
   }
   window.scrollTo(0, 0);
 }
@@ -446,9 +478,10 @@ async function activateRecipe(entry, loadedRecipe, resetSession) {
   if (resetSession) state.temperatureTarget = temperatureEnabled ? defaultTemperatureTarget(recipe) : null;
   if (!temperatureEnabled && state.activeTab === 'temperature') state.activeTab = 'planning';
   state.view = 'cook';
-  saveState();
+  const persisted = saveState();
   renderCookShell();
-  activeCookController.refresh();
+  if (persisted) activeCookController.refresh();
+  else activeCookController.recomputeSchedule();
   renderTasks();
   if (temperatureEnabled) temperatureController.render();
   switchTab(state.activeTab || 'planning', false);
@@ -465,6 +498,16 @@ async function startConfiguredCook() {
 }
 
 async function resumeCook() {
+  const latest = readSessionState();
+  if (!latest.error && latest.raw !== savedSession) {
+    savedSession = latest.raw;
+    state = repairLoadedSession(latest.state);
+    if (!state.recipeId || state.sessionServedAt) {
+      renderLibrary();
+      showView('library');
+      return;
+    }
+  }
   const libraryEntry = findLibraryRecipe(library, state.recipeId);
   const entry = libraryEntry || {
     id: state.recipeId,
@@ -484,7 +527,6 @@ async function resumeCook() {
       loaded = await loadRecipe(entry.recipeUrl);
       state.recipeSnapshot = snapshotRecipe(loaded);
       state.recipeVersion = loaded.version;
-      saveState();
     }
     configServings = state.servings || loaded.servings.reference;
     configMealTime = state.mealTime || '20:00';
@@ -576,7 +618,7 @@ function handleStepToggle(step) {
   renderLibrary();
 }
 
-function renderTasks() {
+function renderTasks(expandedStepId = null) {
   const schedule = activeCookController.getSchedule();
   taskList.innerHTML = '';
   for (const item of schedule) {
@@ -681,6 +723,16 @@ function renderTasks() {
       detail.appendChild(completion);
     }
 
+    renderTimestampEditor(detail, step, state, edits => {
+      activeCookController.correctTimes(step.id, edits);
+      renderTasks(step.id);
+      renderJournalHistory();
+    });
+    if (step.id === expandedStepId) {
+      card.classList.add('open');
+      detailsBtn.textContent = '⌄';
+      detailsBtn.setAttribute('aria-expanded', 'true');
+    }
     card.append(main, detail);
     taskList.appendChild(card);
   }
@@ -751,7 +803,7 @@ function shiftRemainingTasks(minutes) {
 function switchTab(tabName, persist = true) {
   const resolvedTab = tabName === 'temperature' && !temperatureTrackingEnabled(recipe) ? 'planning' : tabName;
   state.activeTab = resolvedTab;
-  if (persist) saveState();
+  if (persist) rememberNavigation();
   document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === resolvedTab));
   document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === resolvedTab));
   if (resolvedTab === 'temperature' && !cookView.hidden) temperatureController.focus();
@@ -765,9 +817,10 @@ function updateCookTime() {
     targetServingAt: reference,
     sessionStartedAt: state.sessionStartedAt || new Date().toISOString()
   }).toISOString();
-  saveState();
+  const persisted = saveState();
   renderCookShell();
-  activeCookController.refresh();
+  if (persisted) activeCookController.refresh();
+  else activeCookController.recomputeSchedule();
   renderTasks();
 }
 
@@ -811,6 +864,7 @@ function bindEvents() {
 }
 
 async function init() {
+  restoreNavigation();
   clearError();
   if (initialSessionRead.warning) showError(initialSessionRead.warning);
   fillTimePicker(configMealHour, configMealMinute, state.mealTime);

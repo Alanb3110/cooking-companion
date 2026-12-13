@@ -8,6 +8,7 @@ import {
   hasSessionProgress,
   loadSessionState,
   migrateSessionState,
+  readSessionState,
   saveSessionState,
   snapshotRecipe
 } from './session.js';
@@ -41,31 +42,24 @@ function ensureStyles() {
   document.head.appendChild(style);
 }
 
-function backupRealSession() {
-  const current = loadSessionState();
-  if (!current.isTest && hasSessionProgress(current)) {
-    localStorage.setItem(TEST_BACKUP_KEY, JSON.stringify(current));
-  }
-}
-
 function restorePreviousSession() {
-  const raw = localStorage.getItem(TEST_BACKUP_KEY);
-  localStorage.removeItem(TEST_BACKUP_KEY);
-  if (raw) {
-    try {
-      saveSessionState(migrateSessionState(JSON.parse(raw)));
+  try {
+    const current = readSessionState();
+    if (!current.state.isTest) {
       window.location.reload();
       return;
-    } catch (error) {
-      console.warn('Sauvegarde pré-test illisible.', error);
     }
+    const raw = localStorage.getItem(TEST_BACKUP_KEY);
+    const previous = raw ? migrateSessionState(JSON.parse(raw)) : createDefaultSessionState();
+    saveSessionState(previous, undefined, current.raw);
+    localStorage.removeItem(TEST_BACKUP_KEY);
+    window.location.reload();
+  } catch (error) {
+    alert(error.message || 'Impossible de restaurer la cuisson.');
   }
-  saveSessionState(createDefaultSessionState());
-  window.location.reload();
 }
 
 async function buildTestSession() {
-  backupRealSession();
   const library = await loadLibrary(LIBRARY_URL);
   const entry = library.recipes.find(item => item.id === 'pork-belly-burnt-ends-meal' && item.status === 'available')
     || library.recipes.find(item => item.status === 'available' && item.recipeUrl);
@@ -143,7 +137,13 @@ async function buildTestSession() {
     activeTab: 'planning'
   };
 
-  saveSessionState(state);
+  const current = readSessionState();
+  if (current.error) throw current.error;
+  if (!current.state.isTest) {
+    if (hasSessionProgress(current.state)) localStorage.setItem(TEST_BACKUP_KEY, current.raw);
+    else localStorage.removeItem(TEST_BACKUP_KEY);
+  }
+  saveSessionState(state, undefined, current.raw);
   window.location.reload();
 }
 
