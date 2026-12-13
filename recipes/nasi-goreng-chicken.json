@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "nasi-goreng-chicken",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Nasi goreng au poulet",
+  "description": "Riz sauté indonésien au poulet, œufs, sauce soja sucrée et légumes ; piment facultatif.",
+  "heroImage": null,
+  "tags": [
+    "poulet",
+    "riz",
+    "wok",
+    "rapide",
+    "restes"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 2,
+    "min": 1,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 20,
+    "elapsedRangeMin": [
+      25,
+      35
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 74,
+    "guidanceId": "FS-USDA-POULTRY-74C"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Nasi goreng au poulet",
+      "ingredientIds": [
+        "chicken",
+        "rice",
+        "eggs",
+        "onion",
+        "carrot",
+        "garlic",
+        "soy",
+        "sugar",
+        "vinegar",
+        "chilli",
+        "oil",
+        "cucumber",
+        "spring"
+      ],
+      "stepIds": [
+        "prep",
+        "eggs",
+        "chicken",
+        "rice",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "name": "Poulet",
+      "quantity": 350,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "rice",
+      "name": "Riz cuit froid",
+      "quantity": 400,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "eggs",
+      "name": "Œufs",
+      "quantity": 2,
+      "unit": "piece",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion",
+      "name": "Oignon",
+      "quantity": 100,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "carrot",
+      "name": "Carotte",
+      "quantity": 100,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "soy",
+      "name": "Sauce soja",
+      "quantity": 25,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "sugar",
+      "name": "Cassonade",
+      "quantity": 15,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinaigre de riz",
+      "quantity": 8,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "chilli",
+      "name": "Piment",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      },
+      "optional": true
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cucumber",
+      "name": "Concombre",
+      "quantity": 150,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "spring",
+      "name": "Cébette",
+      "quantity": 30,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "component": "main",
+      "title": "Préparer ingrédients et sauce",
+      "summary": "Ingrédients prêts",
+      "durationMin": 7,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Couper {{use:chicken}} de poulet, émincer {{use:onion}}, {{use:carrot}} et {{use:spring}}. Mélanger {{use:soy}} de soja, {{use:sugar}} de cassonade, {{use:vinegar}} de vinaigre, {{use:garlic}} d’ail et éventuellement {{use:chilli}} de piment. Préparer {{use:rice}} de riz froid correctement conservé."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Ingrédients prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "chicken",
+          "ingredientId": "chicken"
+        },
+        {
+          "id": "onion",
+          "ingredientId": "onion"
+        },
+        {
+          "id": "carrot",
+          "ingredientId": "carrot"
+        },
+        {
+          "id": "spring",
+          "ingredientId": "spring"
+        },
+        {
+          "id": "soy",
+          "ingredientId": "soy"
+        },
+        {
+          "id": "sugar",
+          "ingredientId": "sugar"
+        },
+        {
+          "id": "vinegar",
+          "ingredientId": "vinegar"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "chilli",
+          "ingredientId": "chilli"
+        },
+        {
+          "id": "rice",
+          "ingredientId": "rice"
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "component": "main",
+      "title": "Cuire les œufs",
+      "summary": "Œufs cuits",
+      "durationMin": 3,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "wok"
+      ],
+      "details": [
+        "Battre {{use:eggs}} ; cuire complètement dans une partie de {{use:oil}} d’huile, réserver."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Œufs cuits"
+      },
+      "ingredientUsage": [
+        {
+          "id": "eggs",
+          "ingredientId": "eggs"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "component": "main",
+      "title": "Saisir poulet et légumes",
+      "summary": "Poulet à 74 °C",
+      "durationRangeMin": [
+        6,
+        9
+      ],
+      "durationPlanMin": 8,
+      "dependencies": [
+        {
+          "stepId": "eggs",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "wok"
+      ],
+      "details": [
+        "Saisir poulet et légumes dans le reste d’huile à feu vif ; vérifier 74 °C au morceau le plus épais."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "Poulet à 74 °C"
+      },
+      "recheck": {
+        "notReadyMin": 2
+      }
+    },
+    {
+      "id": "rice",
+      "component": "main",
+      "title": "Sauter le riz",
+      "summary": "Riz fumant à cœur et grains détachés",
+      "durationRangeMin": [
+        5,
+        7
+      ],
+      "durationPlanMin": 6,
+      "dependencies": [
+        {
+          "stepId": "chicken",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "wok"
+      ],
+      "details": [
+        "Ajouter riz, sauce et œufs. Faire sauter jusqu’à 74 °C et fumant à cœur, ne réchauffer le riz qu’une seule fois."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Riz fumant à cœur et grains détachés"
+      },
+      "recheck": {
+        "notReadyMin": 2
+      }
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Dresser",
+      "summary": "Nasi goreng dressé",
+      "durationMin": 2,
+      "dependencies": [
+        {
+          "stepId": "rice",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir avec {{use:cucumber}} de concombre en tranches et la cébette."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Nasi goreng dressé"
+      },
+      "ingredientUsage": [
+        {
+          "id": "cucumber",
+          "ingredientId": "cucumber"
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "cold-rice",
+      "title": "Prévoir du riz froid",
+      "timing": "La veille ou le jour même",
+      "details": "Refroidir le riz cuit rapidement, idéalement en 1 h, en couche fine. Réfrigérer et utiliser dans les 24 h. Ne réchauffer qu’une seule fois.",
+      "optional": false
+    }
+  ]
+}

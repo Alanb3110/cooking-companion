@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "id": "woodfire-smoked-tartiflette",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Tartiflette fumée au Woodfire",
+  "description": "Pommes de terre, lardons et oignons, reblochon fondant et fumage court. Sans alcool.",
+  "heroImage": null,
+  "tags": [
+    "porc",
+    "fumé",
+    "hiver",
+    "gratin"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 30,
+    "elapsedRangeMin": [
+      55,
+      80
+    ]
+  },
+  "temperature": {
+    "enabled": false
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Tartiflette fumée au Woodfire",
+      "ingredientIds": [
+        "potatoes",
+        "bacon",
+        "onion",
+        "cheese",
+        "cream",
+        "pepper",
+        "garlic"
+      ],
+      "stepIds": [
+        "potatoes",
+        "bacon",
+        "preheat",
+        "assemble",
+        "bake",
+        "rest"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "potatoes",
+      "name": "Pommes de terre à chair ferme",
+      "quantity": 1000,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "bacon",
+      "name": "Lardons fumés",
+      "quantity": 200,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion",
+      "name": "Oignons",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cheese",
+      "name": "Reblochon",
+      "quantity": 450,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Crème fraîche",
+      "quantity": 150,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 dose"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    }
+  ],
+  "steps": [
+    {
+      "id": "potatoes",
+      "component": "main",
+      "title": "Précuire les pommes de terre",
+      "summary": "Pommes de terre presque tendres",
+      "durationRangeMin": [
+        15,
+        20
+      ],
+      "durationPlanMin": 18,
+      "dependencies": [],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Éplucher et couper {{use:potatoes}} en tranches de 8–12 mm. Cuire à l’eau, égoutter."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Pommes de terre presque tendres"
+      },
+      "ingredientUsage": [
+        {
+          "id": "potatoes",
+          "ingredientId": "potatoes"
+        }
+      ]
+    },
+    {
+      "id": "bacon",
+      "component": "main",
+      "title": "Faire revenir lardons et oignons",
+      "summary": "Lardons cuits, oignons fondants",
+      "durationRangeMin": [
+        10,
+        14
+      ],
+      "durationPlanMin": 12,
+      "dependencies": [],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Dorer {{use:bacon}} de lardons, ajouter {{use:onion}} d’oignons émincés, {{use:garlic}} d’ail et {{use:pepper}} de poivre. Retirer le surplus de gras."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Lardons cuits, oignons fondants"
+      },
+      "ingredientUsage": [
+        {
+          "id": "bacon",
+          "ingredientId": "bacon"
+        },
+        {
+          "id": "onion",
+          "ingredientId": "onion"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer avec fumée",
+      "summary": "BAKE ROAST 180 °C · Woodfire prêt",
+      "durationMin": 8,
+      "dependencies": [
+        {
+          "stepId": "potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Charger les pellets, activer fumée et préchauffer."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Woodfire prêt"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 180,
+        "smoke": true,
+        "pellets": true,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "assemble",
+      "component": "main",
+      "title": "Monter la tartiflette",
+      "summary": "Plat monté",
+      "durationMin": 6,
+      "dependencies": [
+        {
+          "stepId": "potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "bacon",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Alterner pommes de terre et lardons-oignons. Répartir {{use:cream}} de crème ; couper {{use:cheese}} de reblochon en deux, croûte vers le haut."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Plat monté"
+      },
+      "ingredientUsage": [
+        {
+          "id": "cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "cheese",
+          "ingredientId": "cheese"
+        }
+      ]
+    },
+    {
+      "id": "bake",
+      "component": "main",
+      "title": "Rôtir et fumer",
+      "summary": "BAKE ROAST 180 °C · Fromage gratiné, plat fumant",
+      "durationRangeMin": [
+        25,
+        35
+      ],
+      "durationPlanMin": 30,
+      "dependencies": [
+        {
+          "stepId": "assemble",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Cuire à découvert jusqu’à pommes de terre fondantes et bouillonnement au centre. Une charge de pellets ; si fumée suffisante, couper la fonction sans interrompre la cuisson."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Fromage gratiné, plat fumant"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 180,
+        "smoke": true,
+        "pellets": true,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      },
+      "recheck": {
+        "notReadyMin": 5
+      }
+    },
+    {
+      "id": "rest",
+      "component": "main",
+      "title": "Repos",
+      "summary": "Repos de 5 min",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "bake",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser reposer puis servir."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos de 5 min"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "rest",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ]
+}

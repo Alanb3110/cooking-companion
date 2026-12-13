@@ -1,0 +1,11 @@
+# December 2026 recipe selection — review notes
+
+13 new recipes, one existing reverse-sear recipe updated; Egg Fried Rice inspected and remains untested (no confirmed real cook found). No other recipes changed.
+
+Historical evidence: paleron cook on 11 October (7 kg, short smoke 45–60 min at 120–125 °C, covered braise, juice before BBQ honey-soy); veal cook on 26 September (1.5 kg, tender at 71 °C, covered Roast 180 °C, short Air Fry finish); reverse-sear cook on 10 December (initial 0 °C observation only). These are marked test_cooked, not validated. New V2 Thai courgette seasoning responds to 30 November feedback (coconut too dominant; increase umami, salt, aroma and heat). The 8 December butternut version excludes red curry paste and fish sauce. Other selected recipes are proposals, not confirmed cooked. Where original exact quantities or timings were not recovered, working estimates are reconstructed and are not represented as historical measurements. Veal marinade proportions, paleron scaled quantities, gratins, traditional tartiflette, gnocchi, chicken and fish taco quantities in particular require review. The 12 December pork tartiflette uses shoulder and belly, covered Roast 155 °C then gratin. Rendang is a pork adaptation, not traditional.
+
+Cover files are deliberately identical neutral 'VISUEL À VENIR' placeholders, not actual food images; each has its own local path for offline caching and future replacement. No existing images or recipes outside the selection are replaced. Do not treat this branch as final visual quality.
+
+Validation: Repository validateRecipe passed for 14 recipes. CI and actual iPhone/PWA testing remain required. Food safety sources in traceability register. Egg Fried Rice already has the cold rice guidance and optional Korean pork, so no content change was necessary.
+
+Follow-up review: exact repository planner/materializer/shopping modules exercised on 14 changed recipes, 47 serving configurations and 7,305 baseline and delay scenarios before refinement. Corrected the overlapping hands-on preparation in fish tacos and gratins, added rapid safe thaw instructions and adjusted displayed durations. The final stress matrix count is 28,756. Full CI and physical iPhone/PWA test still required.

@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "id": "thai-butternut-chicken-gratin",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Gratin thaï de butternut et poulet",
+  "description": "Gratin de poulet coco-soja plus aromatique, acidulé et riche en umami, cajous et oignons frits. Sans pâte de curry rouge ni nuoc-mâm.",
+  "heroImage": null,
+  "tags": [
+    "poulet",
+    "thaï",
+    "gratin",
+    "rapide",
+    "repas complet"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 30,
+    "elapsedRangeMin": [
+      40,
+      60
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 74,
+    "guidanceId": "FS-USDA-POULTRY-74C"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Gratin thaï de butternut et poulet",
+      "ingredientIds": [
+        "veg",
+        "chicken",
+        "coconut",
+        "stock",
+        "soy",
+        "ginger",
+        "garlic",
+        "curry",
+        "chilli",
+        "lime",
+        "thickener",
+        "cashew",
+        "fried-onion",
+        "oil",
+        "pepper"
+      ],
+      "stepIds": [
+        "prep-veg",
+        "veg",
+        "chicken",
+        "sauce",
+        "preheat",
+        "assemble",
+        "gratin",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "veg",
+      "name": "Butternut (chair)",
+      "quantity": 750,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "chicken",
+      "name": "Filet ou hauts de cuisse de poulet",
+      "quantity": 400,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "coconut",
+      "name": "Lait de coco",
+      "quantity": 200,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Bouillon de volaille",
+      "quantity": 120,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "soy",
+      "name": "Sauce soja",
+      "quantity": 25,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "ginger",
+      "name": "Gingembre en poudre",
+      "quantity": 3,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "curry",
+      "name": "Curry en poudre",
+      "quantity": 6,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "chilli",
+      "name": "Piment en poudre",
+      "quantity": {
+        "min": 1,
+        "max": 2
+      },
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      },
+      "optional": true
+    },
+    {
+      "id": "lime",
+      "name": "Citron vert",
+      "quantity": 1,
+      "unit": "piece",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "thickener",
+      "name": "Sauceline ou fécule adaptée",
+      "quantity": 12,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cashew",
+      "name": "Noix de cajou",
+      "quantity": 40,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "fried-onion",
+      "name": "Oignons frits",
+      "quantity": 25,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    },
+    {
+      "id": "microwave",
+      "name": "Micro-ondes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep-veg",
+      "component": "main",
+      "title": "Découper les légumes",
+      "summary": "Éplucher · vider · cubes de 15–20 mm",
+      "durationRangeMin": [
+        7,
+        10
+      ],
+      "durationPlanMin": 8,
+      "resources": [],
+      "details": [
+        "Éplucher {{use:veg}} de butternut, retirer les graines et couper la chair en cubes de 15–20 mm."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Légumes découpés"
+      },
+      "ingredientUsage": [
+        {
+          "id": "veg",
+          "ingredientId": "veg"
+        }
+      ]
+    },
+    {
+      "id": "veg",
+      "component": "main",
+      "title": "Précuire les légumes",
+      "summary": "Légumes presque tendres, non détrempés",
+      "durationRangeMin": [
+        10,
+        14
+      ],
+      "durationPlanMin": 12,
+      "dependencies": [
+        {
+          "stepId": "prep-veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "microwave"
+      ],
+      "details": [
+        "Placer les cubes dans un récipient adapté, couvrir sans fermer hermétiquement, cuire par séquences à environ 800 W. Le couteau pénètre avec une légère résistance ; les cubes ne s’écrasent pas."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Légumes presque tendres, non détrempés"
+      }
+    },
+    {
+      "id": "chicken",
+      "component": "main",
+      "title": "Saisir le poulet",
+      "summary": "Poulet à 74 °C",
+      "durationRangeMin": [
+        7,
+        10
+      ],
+      "durationPlanMin": 9,
+      "dependencies": [
+        {
+          "stepId": "prep-veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Couper {{use:chicken}} de poulet en morceaux réguliers. Saisir dans {{use:oil}} d’huile, mesurer 74 °C au morceau le plus épais."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "Poulet à 74 °C"
+      },
+      "recheck": {
+        "notReadyMin": 2
+      },
+      "ingredientUsage": [
+        {
+          "id": "chicken",
+          "ingredientId": "chicken"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "component": "main",
+      "title": "Faire la sauce thaï",
+      "summary": "Sauce nappante, aromatique et acidulée",
+      "durationRangeMin": [
+        6,
+        9
+      ],
+      "durationPlanMin": 8,
+      "dependencies": [
+        {
+          "stepId": "chicken",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Ajouter {{use:garlic}} d’ail, {{use:ginger}} de gingembre, {{use:curry}} de curry et éventuellement {{use:chilli}} de piment, faire revenir brièvement. Ajouter {{use:coconut}} de coco, {{use:stock}} de bouillon, {{use:soy}} de soja et {{use:pepper}} de poivre. Réduire, épaissir avec {{use:thickener}} selon le paquet, presser {{use:lime}} de citron vert. Goûter et ajuster soja, acidité, piment ; coco non dominante."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce nappante, aromatique et acidulée"
+      },
+      "ingredientUsage": [
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "ginger",
+          "ingredientId": "ginger"
+        },
+        {
+          "id": "curry",
+          "ingredientId": "curry"
+        },
+        {
+          "id": "chilli",
+          "ingredientId": "chilli"
+        },
+        {
+          "id": "coconut",
+          "ingredientId": "coconut"
+        },
+        {
+          "id": "stock",
+          "ingredientId": "stock"
+        },
+        {
+          "id": "soy",
+          "ingredientId": "soy"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "thickener",
+          "ingredientId": "thickener"
+        },
+        {
+          "id": "lime",
+          "ingredientId": "lime"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "BAKE ROAST 190 °C · Appareil chaud",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Préchauffer Woodfire ; un four à 190 °C convient également."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Appareil chaud"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 190,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "Plat découvert au centre de la grille."
+      }
+    },
+    {
+      "id": "assemble",
+      "component": "main",
+      "title": "Monter le gratin",
+      "summary": "Gratin monté",
+      "durationMin": 4,
+      "dependencies": [
+        {
+          "stepId": "veg",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Mélanger légumes, poulet et sauce dans un plat peu profond. Concasser {{use:cashew}} de cajou et réserver avec {{use:fried-onion}} d’oignons frits."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Gratin monté"
+      },
+      "ingredientUsage": [
+        {
+          "id": "cashew",
+          "ingredientId": "cashew"
+        },
+        {
+          "id": "fried-onion",
+          "ingredientId": "fried-onion"
+        }
+      ]
+    },
+    {
+      "id": "gratin",
+      "component": "main",
+      "title": "Gratiner",
+      "summary": "BAKE ROAST 190 °C · Centre à 74 °C, légumes tendres",
+      "durationRangeMin": [
+        10,
+        15
+      ],
+      "durationPlanMin": 13,
+      "dependencies": [
+        {
+          "stepId": "assemble",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Cuire découvert jusqu’à bouillonnement et 74 °C à cœur. Ajouter cajous et oignons frits en toute fin ou à la sortie."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Centre à 74 °C, légumes tendres"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 190,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "Plat découvert au centre de la grille."
+      },
+      "recheck": {
+        "notReadyMin": 3
+      }
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Dresser",
+      "summary": "Gratin dressé",
+      "durationMin": 2,
+      "dependencies": [
+        {
+          "stepId": "gratin",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser retomber le bouillonnement et servir avec la garniture croquante."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Gratin dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ]
+}

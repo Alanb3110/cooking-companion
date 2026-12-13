@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "id": "crispy-gnocchi-mushroom-spinach",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Gnocchis croustillants, champignons et épinards",
+  "description": "Gnocchis poêlés, champignons dorés, épinards et sauce généreuse crème-parmesan.",
+  "heroImage": null,
+  "tags": [
+    "végétarien",
+    "rapide",
+    "poêle"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 2,
+    "min": 1,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 25,
+    "elapsedRangeMin": [
+      25,
+      35
+    ]
+  },
+  "temperature": {
+    "enabled": false
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Gnocchis croustillants, champignons et épinards",
+      "ingredientIds": [
+        "gnocchi",
+        "mushrooms",
+        "spinach",
+        "cream",
+        "parmesan",
+        "shallot",
+        "garlic",
+        "butter",
+        "oil",
+        "pepper",
+        "salt"
+      ],
+      "stepIds": [
+        "prep",
+        "gnocchi",
+        "mushrooms",
+        "sauce",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "gnocchi",
+      "name": "Gnocchis à poêler",
+      "quantity": 400,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mushrooms",
+      "name": "Champignons",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "spinach",
+      "name": "Épinards frais",
+      "quantity": 120,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Crème entière",
+      "quantity": 200,
+      "unit": "mL",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan râpé",
+      "quantity": 50,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "shallot",
+      "name": "Échalote",
+      "quantity": 40,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "butter",
+      "name": "Beurre",
+      "quantity": 15,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "component": "main",
+      "title": "Préparer",
+      "summary": "Ingrédients prêts",
+      "durationMin": 6,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Émincer {{use:mushrooms}} de champignons et {{use:shallot}} d’échalote, laver {{use:spinach}} d’épinards. Préparer {{use:cream}} de crème, {{use:parmesan}} de parmesan, {{use:garlic}} d’ail, {{use:pepper}} de poivre et {{use:salt}} de sel."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Ingrédients prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "mushrooms",
+          "ingredientId": "mushrooms"
+        },
+        {
+          "id": "shallot",
+          "ingredientId": "shallot"
+        },
+        {
+          "id": "spinach",
+          "ingredientId": "spinach"
+        },
+        {
+          "id": "cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "parmesan",
+          "ingredientId": "parmesan"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        }
+      ]
+    },
+    {
+      "id": "gnocchi",
+      "component": "main",
+      "title": "Dorer les gnocchis",
+      "summary": "Gnocchis croustillants",
+      "durationRangeMin": [
+        7,
+        10
+      ],
+      "durationPlanMin": 9,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Dorer {{use:gnocchi}} de gnocchis dans {{use:oil}} d’huile selon le paquet, retourner et réserver à découvert."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Gnocchis croustillants"
+      },
+      "ingredientUsage": [
+        {
+          "id": "gnocchi",
+          "ingredientId": "gnocchi"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "mushrooms",
+      "component": "main",
+      "title": "Saisir les légumes",
+      "summary": "Champignons dorés, eau évaporée",
+      "durationRangeMin": [
+        7,
+        10
+      ],
+      "durationPlanMin": 9,
+      "dependencies": [
+        {
+          "stepId": "gnocchi",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Dorer les champignons dans {{use:butter}} de beurre à feu vif, sans surcharger. Ajouter échalote, ail et épinards ; évaporer l’eau."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Champignons dorés, eau évaporée"
+      },
+      "ingredientUsage": [
+        {
+          "id": "butter",
+          "ingredientId": "butter"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "component": "main",
+      "title": "Réduire la sauce",
+      "summary": "Sauce nappante",
+      "durationRangeMin": [
+        4,
+        6
+      ],
+      "durationPlanMin": 5,
+      "dependencies": [
+        {
+          "stepId": "mushrooms",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Ajouter crème, parmesan et poivre ; réduire doucement et rectifier le sel."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce nappante"
+      }
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Assembler",
+      "summary": "Repas dressé",
+      "durationMin": 2,
+      "dependencies": [
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Répartir la sauce et déposer les gnocchis au dernier moment pour préserver leur croûte."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ]
+}

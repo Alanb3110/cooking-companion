@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "creamy-mushroom-chicken-rice",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Poulet crémeux aux champignons et riz",
+  "description": "Poulet doré, champignons et échalotes, sauce crème-bouillon généreuse et riz préparé en parallèle, sans alcool.",
+  "heroImage": null,
+  "tags": [
+    "poulet",
+    "rapide",
+    "sauce généreuse",
+    "repas complet"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 2,
+    "min": 1,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 25,
+    "elapsedRangeMin": [
+      30,
+      45
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 74,
+    "guidanceId": "FS-USDA-POULTRY-74C"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Poulet crémeux aux champignons et riz",
+      "ingredientIds": [
+        "chicken",
+        "mushrooms",
+        "shallot",
+        "cream",
+        "stock",
+        "mustard",
+        "garlic",
+        "rice",
+        "butter",
+        "oil",
+        "pepper",
+        "salt"
+      ],
+      "stepIds": [
+        "prep",
+        "rice",
+        "chicken",
+        "sauce",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "name": "Filet de poulet",
+      "quantity": 350,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mushrooms",
+      "name": "Champignons",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "shallot",
+      "name": "Échalotes",
+      "quantity": 60,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Crème entière",
+      "quantity": 200,
+      "unit": "mL",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Bouillon de volaille",
+      "quantity": 120,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "quantity": 10,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "rice",
+      "name": "Riz cru",
+      "quantity": 150,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "butter",
+      "name": "Beurre",
+      "quantity": 15,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "prep",
+      "component": "main",
+      "title": "Préparer",
+      "summary": "Ingrédients prêts",
+      "durationMin": 8,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Couper {{use:chicken}} en morceaux, émincer {{use:mushrooms}} et {{use:shallot}}. Préparer {{use:garlic}} d’ail, {{use:pepper}} de poivre et {{use:salt}} de sel."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Ingrédients prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "chicken",
+          "ingredientId": "chicken"
+        },
+        {
+          "id": "mushrooms",
+          "ingredientId": "mushrooms"
+        },
+        {
+          "id": "shallot",
+          "ingredientId": "shallot"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "component": "main",
+      "title": "Cuire le riz",
+      "summary": "Riz tendre",
+      "durationRangeMin": [
+        12,
+        18
+      ],
+      "durationPlanMin": 15,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Cuire {{use:rice}} selon le paquet ; garder couvert et chaud."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Riz tendre"
+      },
+      "ingredientUsage": [
+        {
+          "id": "rice",
+          "ingredientId": "rice"
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "component": "main",
+      "title": "Saisir le poulet",
+      "summary": "Poulet à 74 °C",
+      "durationRangeMin": [
+        6,
+        9
+      ],
+      "durationPlanMin": 8,
+      "dependencies": [
+        {
+          "stepId": "prep",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Dorer dans {{use:oil}} d’huile. Vérifier 74 °C à cœur et réserver chaud."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "Poulet à 74 °C"
+      },
+      "recheck": {
+        "notReadyMin": 2
+      },
+      "ingredientUsage": [
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "component": "main",
+      "title": "Dorer champignons et préparer sauce",
+      "summary": "Sauce nappante, poulet chaud",
+      "durationRangeMin": [
+        10,
+        14
+      ],
+      "durationPlanMin": 12,
+      "dependencies": [
+        {
+          "stepId": "chicken",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Dorer champignons dans {{use:butter}} de beurre, ajouter échalotes et ail. Déglacer avec {{use:stock}} de bouillon, réduire ; ajouter {{use:cream}} de crème et {{use:mustard}} de moutarde. Réduire et remettre le poulet."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Sauce nappante, poulet chaud"
+      },
+      "ingredientUsage": [
+        {
+          "id": "butter",
+          "ingredientId": "butter"
+        },
+        {
+          "id": "stock",
+          "ingredientId": "stock"
+        },
+        {
+          "id": "cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "mustard",
+          "ingredientId": "mustard"
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Dresser",
+      "summary": "Repas dressé",
+      "durationMin": 2,
+      "dependencies": [
+        {
+          "stepId": "rice",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sauce",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir le riz et napper généreusement le poulet."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ]
+}

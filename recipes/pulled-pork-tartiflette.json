@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "id": "pulled-pork-tartiflette",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Tartiflette au porc confit et effiloché",
+  "description": "Échine confite avec poitrine, moutarde, oignons et jus dégraissé, puis gratin au reblochon ; aucun pellet nécessaire.",
+  "heroImage": null,
+  "tags": [
+    "porc",
+    "hiver",
+    "cuisson longue",
+    "gratin"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 40,
+    "elapsedRangeMin": [
+      265,
+      355
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 95,
+    "guidanceId": "CULINARY-COLLAGEN-TENDERNESS"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Tartiflette au porc confit et effiloché",
+      "ingredientIds": [
+        "pork",
+        "bacon",
+        "onion",
+        "mustard",
+        "garlic",
+        "paprika",
+        "salt",
+        "pepper",
+        "stock",
+        "potatoes",
+        "cream",
+        "cheese"
+      ],
+      "stepIds": [
+        "season",
+        "preheat",
+        "sear",
+        "braise",
+        "potatoes",
+        "assemble",
+        "bake",
+        "finish",
+        "rest"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "pork",
+      "name": "Échine de porc",
+      "quantity": 800,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "bacon",
+      "name": "Poitrine fumée",
+      "quantity": 160,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion",
+      "name": "Oignons",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "quantity": 25,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika fumé doux",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Bouillon",
+      "quantity": 200,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Pommes de terre",
+      "quantity": 900,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Crème fraîche",
+      "quantity": 150,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cheese",
+      "name": "Reblochon",
+      "quantity": 450,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "season",
+      "component": "main",
+      "title": "Assaisonner le porc",
+      "summary": "Porc assaisonné",
+      "durationMin": 10,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Couper {{use:pork}} d’échine en gros morceaux et {{use:bacon}} de poitrine en lanières. Mélanger {{use:mustard}} de moutarde, {{use:garlic}} d’ail, {{use:paprika}} de paprika, {{use:salt}} de sel et {{use:pepper}} de poivre ; enduire l’échine."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Porc assaisonné"
+      },
+      "ingredientUsage": [
+        {
+          "id": "pork",
+          "ingredientId": "pork"
+        },
+        {
+          "id": "bacon",
+          "ingredientId": "bacon"
+        },
+        {
+          "id": "mustard",
+          "ingredientId": "mustard"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        },
+        {
+          "id": "paprika",
+          "ingredientId": "paprika"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer le grill",
+      "summary": "GRILL 230 °C · Plaque chaude",
+      "durationMin": 8,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Préchauffer sans fumée ni pellets."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Plaque chaude"
+      },
+      "woodfire": {
+        "mode": "GRILL",
+        "temperatureC": 230,
+        "smoke": false,
+        "pellets": false,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "sear",
+      "component": "main",
+      "title": "Saisir le porc",
+      "summary": "GRILL 230 °C · Faces dorées",
+      "durationRangeMin": [
+        6,
+        10
+      ],
+      "durationPlanMin": 8,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Colorer l’échine sur plusieurs faces ; saisir la poitrine sans dessécher."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Faces dorées"
+      },
+      "woodfire": {
+        "mode": "GRILL",
+        "temperatureC": 230,
+        "smoke": false,
+        "pellets": false,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "braise",
+      "component": "main",
+      "title": "Confire à couvert",
+      "summary": "BAKE ROAST 155 °C · Porc effilochable à la fourchette",
+      "durationRangeMin": [
+        180,
+        240
+      ],
+      "durationPlanMin": 210,
+      "dependencies": [
+        {
+          "stepId": "sear",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Mettre sur {{use:onion}} d’oignons émincés avec {{use:stock}} de bouillon. Couvrir hermétiquement. Contrôler la tendreté, 93–96 °C à titre indicatif."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Porc effilochable à la fourchette"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 155,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": true,
+        "placement": "Plat ajusté, aluminium ou couvercle étanche."
+      },
+      "recheck": {
+        "notReadyMin": 15
+      },
+      "ingredientUsage": [
+        {
+          "id": "onion",
+          "ingredientId": "onion"
+        },
+        {
+          "id": "stock",
+          "ingredientId": "stock"
+        }
+      ]
+    },
+    {
+      "id": "potatoes",
+      "component": "main",
+      "title": "Précuire les pommes de terre",
+      "summary": "Pommes de terre presque tendres",
+      "durationRangeMin": [
+        15,
+        20
+      ],
+      "durationPlanMin": 18,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Couper {{use:potatoes}} en tranches de 8–12 mm et cuire à l’eau. Égoutter."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Pommes de terre presque tendres"
+      },
+      "ingredientUsage": [
+        {
+          "id": "potatoes",
+          "ingredientId": "potatoes"
+        }
+      ]
+    },
+    {
+      "id": "assemble",
+      "component": "main",
+      "title": "Effilocher et monter",
+      "summary": "Gratin monté",
+      "durationMin": 12,
+      "dependencies": [
+        {
+          "stepId": "braise",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "potatoes",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Dégraisser le jus, effilocher l’échine. Alterner avec poitrine, oignons et pommes de terre, un peu de jus et {{use:cream}} de crème. Poser {{use:cheese}} de reblochon croûte vers le haut."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Gratin monté"
+      },
+      "ingredientUsage": [
+        {
+          "id": "cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "cheese",
+          "ingredientId": "cheese"
+        }
+      ]
+    },
+    {
+      "id": "bake",
+      "component": "main",
+      "title": "Gratiner",
+      "summary": "BAKE ROAST 180 °C · Centre fumant, pommes de terre fondantes",
+      "durationRangeMin": [
+        30,
+        45
+      ],
+      "durationPlanMin": 38,
+      "dependencies": [
+        {
+          "stepId": "assemble",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Rôtir à découvert jusqu’à fromage fondu et bouillonnement."
+      ],
+      "completion": {
+        "type": "combined",
+        "description": "Centre fumant, pommes de terre fondantes"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 180,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "Plat découvert au centre de la grille."
+      },
+      "recheck": {
+        "notReadyMin": 5
+      }
+    },
+    {
+      "id": "finish",
+      "component": "main",
+      "title": "Dorer le fromage",
+      "summary": "GRILL 220 °C · Fromage doré",
+      "durationRangeMin": [
+        2,
+        4
+      ],
+      "durationPlanMin": 3,
+      "dependencies": [
+        {
+          "stepId": "bake",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Dorer brièvement si nécessaire, terminer immédiatement si déjà coloré."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Fromage doré"
+      },
+      "woodfire": {
+        "mode": "GRILL",
+        "temperatureC": 220,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "rest",
+      "component": "main",
+      "title": "Repos",
+      "summary": "Repos de 5 min",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "finish",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser reposer puis servir."
+      ],
+      "completion": {
+        "type": "time",
+        "description": "Repos de 5 min"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "rest",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}

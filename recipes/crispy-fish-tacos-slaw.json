@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "id": "crispy-fish-tacos-slaw",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Tacos de poisson croustillant, slaw et sauce citronnée",
+  "description": "Poisson pané Air Fry, tortillas chaudes, chou-carotte croquant et sauce fraîche citronnée sans piment obligatoire.",
+  "heroImage": null,
+  "tags": [
+    "poisson",
+    "tacos",
+    "rapide",
+    "air fry"
+  ],
+  "difficulty": "facile",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 25,
+    "elapsedRangeMin": [
+      35,
+      50
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 63,
+    "guidanceId": "FS-USDA-FISH-63C"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Tacos de poisson croustillant, slaw et sauce citronnée",
+      "ingredientIds": [
+        "fish",
+        "flour",
+        "eggs",
+        "panko",
+        "paprika",
+        "salt",
+        "pepper",
+        "oil",
+        "cabbage",
+        "carrot",
+        "yogurt",
+        "cream",
+        "lemon",
+        "tortillas"
+      ],
+      "stepIds": [
+        "slaw",
+        "bread",
+        "preheat",
+        "fry",
+        "warm",
+        "plate"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "fish",
+      "name": "Cabillaud ou poisson blanc",
+      "quantity": 600,
+      "unit": "g",
+      "category": "poisson",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "flour",
+      "name": "Farine",
+      "quantity": 45,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "eggs",
+      "name": "Œufs",
+      "quantity": 2,
+      "unit": "piece",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "panko",
+      "name": "Chapelure panko",
+      "quantity": 100,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika fumé doux",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "oil",
+      "name": "Huile neutre",
+      "quantity": 15,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cabbage",
+      "name": "Chou blanc",
+      "quantity": 200,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "carrot",
+      "name": "Carotte",
+      "quantity": 120,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "yogurt",
+      "name": "Yaourt grec",
+      "quantity": 200,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "cream",
+      "name": "Crème fraîche",
+      "quantity": 60,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "lemon",
+      "name": "Citron",
+      "quantity": 1,
+      "unit": "piece",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "tortillas",
+      "name": "Petites tortillas",
+      "quantity": 8,
+      "unit": "piece",
+      "category": "boulangerie",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "basket",
+      "name": "Panier Air Fry"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "slaw",
+      "component": "main",
+      "title": "Préparer slaw et sauce",
+      "summary": "Slaw et sauce prêts",
+      "durationMin": 10,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Émincer {{use:cabbage}} et {{use:carrot}}. Mélanger {{use:yogurt}} de yaourt, {{use:cream}} de crème, le jus de {{use:lemon}} de citron et une partie du poivre et sel. Mélanger un peu de sauce au slaw, garder le reste à part au froid."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Slaw et sauce prêts"
+      },
+      "ingredientUsage": [
+        {
+          "id": "cabbage",
+          "ingredientId": "cabbage"
+        },
+        {
+          "id": "carrot",
+          "ingredientId": "carrot"
+        },
+        {
+          "id": "yogurt",
+          "ingredientId": "yogurt"
+        },
+        {
+          "id": "cream",
+          "ingredientId": "cream"
+        },
+        {
+          "id": "lemon",
+          "ingredientId": "lemon"
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "component": "main",
+      "title": "Paner le poisson",
+      "summary": "Poisson pané",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "slaw",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Sécher {{use:fish}} de poisson décongelé, couper en bandes. Préparer trois bols : {{use:flour}} de farine, {{use:paprika}} de paprika et le reste de {{use:salt}} et {{use:pepper}} ; {{use:eggs}} battus ; {{use:panko}} de panko. Paner, jeter les restes contaminés, pulvériser {{use:oil}} d’huile."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Poisson pané"
+      },
+      "ingredientUsage": [
+        {
+          "id": "fish",
+          "ingredientId": "fish"
+        },
+        {
+          "id": "flour",
+          "ingredientId": "flour"
+        },
+        {
+          "id": "paprika",
+          "ingredientId": "paprika"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "eggs",
+          "ingredientId": "eggs"
+        },
+        {
+          "id": "panko",
+          "ingredientId": "panko"
+        },
+        {
+          "id": "oil",
+          "ingredientId": "oil"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "AIR FRY 200 °C · Panier chaud",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "bread",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Préchauffer sans fumée."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Panier chaud"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 200,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "fry",
+      "component": "main",
+      "title": "Cuire le poisson",
+      "summary": "AIR FRY 200 °C · Poisson à 63 °C, panure dorée",
+      "durationRangeMin": [
+        10,
+        15
+      ],
+      "durationPlanMin": 13,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Espacer dans le panier, retourner à mi-cuisson ; vérifier 63 °C au morceau le plus épais. Faire deux fournées si nécessaire et adapter le temps."
+      ],
+      "completion": {
+        "type": "temperature",
+        "description": "Poisson à 63 °C, panure dorée"
+      },
+      "woodfire": {
+        "mode": "AIR_FRY",
+        "temperatureC": 200,
+        "smoke": false,
+        "pellets": false,
+        "support": "air_fry_basket",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      },
+      "recheck": {
+        "notReadyMin": 2
+      }
+    },
+    {
+      "id": "warm",
+      "component": "main",
+      "title": "Chauffer tortillas",
+      "summary": "Tortillas chaudes",
+      "durationMin": 4,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Chauffer {{use:tortillas}} de tortillas à la poêle sèche ; garder dans un linge propre."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Tortillas chaudes"
+      },
+      "ingredientUsage": [
+        {
+          "id": "tortillas",
+          "ingredientId": "tortillas"
+        }
+      ]
+    },
+    {
+      "id": "plate",
+      "component": "main",
+      "title": "Assembler",
+      "summary": "Tacos dressés",
+      "durationMin": 3,
+      "dependencies": [
+        {
+          "stepId": "fry",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "warm",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Garnir de slaw, poisson et sauce citronnée au dernier moment."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Tacos dressés"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "plate",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ]
+}

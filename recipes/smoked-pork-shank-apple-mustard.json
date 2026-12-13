@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "id": "smoked-pork-shank-apple-mustard",
+  "version": 1,
+  "serviceStepId": "serve",
+  "title": "Jarret de porc fumé pomme-moutarde",
+  "description": "Jarret fumé puis braisé à couvert au jus de pomme, bouillon et moutarde, pommes de terre et carottes.",
+  "heroImage": null,
+  "tags": [
+    "porc",
+    "fumé",
+    "cuisson longue",
+    "hiver"
+  ],
+  "difficulty": "intermédiaire",
+  "servings": {
+    "reference": 4,
+    "min": 2,
+    "max": 4
+  },
+  "timing": {
+    "activePrepMin": 35,
+    "elapsedRangeMin": [
+      300,
+      420
+    ]
+  },
+  "temperature": {
+    "enabled": true,
+    "defaultTargetC": 94,
+    "guidanceId": "CULINARY-COLLAGEN-TENDERNESS"
+  },
+  "components": [
+    {
+      "id": "main",
+      "type": "main",
+      "title": "Jarret de porc fumé pomme-moutarde",
+      "ingredientIds": [
+        "pork",
+        "salt",
+        "pepper",
+        "paprika",
+        "garlic",
+        "mustard",
+        "apple",
+        "stock",
+        "onion",
+        "potatoes",
+        "carrots",
+        "butter"
+      ],
+      "stepIds": [
+        "season",
+        "preheat",
+        "smoke",
+        "liquid",
+        "braise",
+        "sides",
+        "rest"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "pork",
+      "name": "Jarret de porc frais",
+      "quantity": 1800,
+      "unit": "g",
+      "category": "viande",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Sel",
+      "quantity": 12,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "pepper",
+      "name": "Poivre",
+      "quantity": 2,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika fumé doux",
+      "quantity": 5,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "garlic",
+      "name": "Ail semoule",
+      "quantity": 4,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "mustard",
+      "name": "Moutarde",
+      "quantity": 40,
+      "unit": "g",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Jus de pomme",
+      "quantity": 150,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Bouillon",
+      "quantity": 150,
+      "unit": "mL",
+      "category": "epicerie",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "onion",
+      "name": "Oignons",
+      "quantity": 250,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Pommes de terre",
+      "quantity": 800,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "carrots",
+      "name": "Carottes",
+      "quantity": 400,
+      "unit": "g",
+      "category": "fruits-legumes",
+      "scale": {
+        "type": "linear"
+      }
+    },
+    {
+      "id": "butter",
+      "name": "Beurre",
+      "quantity": 25,
+      "unit": "g",
+      "category": "produits-frais",
+      "scale": {
+        "type": "linear"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "id": "woodfire",
+      "name": "Ninja Woodfire"
+    },
+    {
+      "id": "grill",
+      "name": "Plaque/grille Woodfire"
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets Woodfire",
+      "consumable": true,
+      "displayQuantity": "1 dose"
+    },
+    {
+      "id": "dish",
+      "name": "Plat compatible Woodfire et couvercle/aluminium"
+    },
+    {
+      "id": "pan",
+      "name": "Poêle ou wok"
+    },
+    {
+      "id": "pot",
+      "name": "Casserole"
+    },
+    {
+      "id": "probe",
+      "name": "Sonde ou thermomètre à cœur"
+    }
+  ],
+  "steps": [
+    {
+      "id": "season",
+      "component": "main",
+      "title": "Assaisonner",
+      "summary": "Jarret assaisonné",
+      "durationMin": 10,
+      "dependencies": [],
+      "resources": [],
+      "details": [
+        "Éponger {{use:pork}} de jarret entièrement décongelé. Mélanger {{use:salt}} de sel, {{use:pepper}} de poivre, {{use:paprika}} de paprika et {{use:garlic}} d’ail, frotter la viande."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Jarret assaisonné"
+      },
+      "ingredientUsage": [
+        {
+          "id": "pork",
+          "ingredientId": "pork"
+        },
+        {
+          "id": "salt",
+          "ingredientId": "salt"
+        },
+        {
+          "id": "pepper",
+          "ingredientId": "pepper"
+        },
+        {
+          "id": "paprika",
+          "ingredientId": "paprika"
+        },
+        {
+          "id": "garlic",
+          "ingredientId": "garlic"
+        }
+      ]
+    },
+    {
+      "id": "preheat",
+      "component": "main",
+      "title": "Préchauffer",
+      "summary": "SMOKER 125 °C · Fumoir prêt",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Charger les pellets et stabiliser."
+      ],
+      "completion": {
+        "type": "checkpoint",
+        "description": "Fumoir prêt"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "smoke",
+      "component": "main",
+      "title": "Fumer",
+      "summary": "SMOKER 125 °C · Surface brun-rouge fumée",
+      "durationRangeMin": [
+        110,
+        130
+      ],
+      "durationPlanMin": 120,
+      "dependencies": [
+        {
+          "stepId": "preheat",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Fumer directement sur la grille environ 2 h ; retourner si nécessaire."
+      ],
+      "completion": {
+        "type": "appearance",
+        "description": "Surface brun-rouge fumée"
+      },
+      "woodfire": {
+        "mode": "SMOKER",
+        "temperatureC": 125,
+        "smoke": true,
+        "pellets": true,
+        "support": "grill_surface",
+        "covered": false,
+        "placement": "En une couche, sans bloquer la circulation d’air."
+      }
+    },
+    {
+      "id": "liquid",
+      "component": "main",
+      "title": "Préparer la braise",
+      "summary": "Liquide prêt",
+      "durationMin": 5,
+      "dependencies": [
+        {
+          "stepId": "season",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Mélanger {{use:apple}} de jus de pomme, {{use:stock}} de bouillon et {{use:mustard}} de moutarde ; émincer {{use:onion}}."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Liquide prêt"
+      },
+      "ingredientUsage": [
+        {
+          "id": "apple",
+          "ingredientId": "apple"
+        },
+        {
+          "id": "stock",
+          "ingredientId": "stock"
+        },
+        {
+          "id": "mustard",
+          "ingredientId": "mustard"
+        },
+        {
+          "id": "onion",
+          "ingredientId": "onion"
+        }
+      ]
+    },
+    {
+      "id": "braise",
+      "component": "main",
+      "title": "Braiser à couvert",
+      "summary": "BAKE ROAST 160 °C · Viande très tendre, se détachant de l’os",
+      "durationRangeMin": [
+        150,
+        240
+      ],
+      "durationPlanMin": 195,
+      "dependencies": [
+        {
+          "stepId": "smoke",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "liquid",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "woodfire"
+      ],
+      "details": [
+        "Transférer immédiatement le jarret chaud sur les oignons avec liquide en fond, couvrir hermétiquement. Contrôler dès 2 h 30 ; 92–96 °C indicatif, la viande doit céder facilement."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Viande très tendre, se détachant de l’os"
+      },
+      "woodfire": {
+        "mode": "BAKE_ROAST",
+        "temperatureC": 160,
+        "smoke": false,
+        "pellets": false,
+        "support": "oven_safe_dish",
+        "covered": true,
+        "placement": "Plat ajusté, aluminium ou couvercle étanche."
+      },
+      "recheck": {
+        "notReadyMin": 15
+      }
+    },
+    {
+      "id": "sides",
+      "component": "main",
+      "title": "Cuire les légumes",
+      "summary": "Légumes tendres",
+      "durationMin": 25,
+      "dependencies": [
+        {
+          "stepId": "liquid",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [
+        "stovetop"
+      ],
+      "details": [
+        "Cuire {{use:potatoes}} et {{use:carrots}} à l’eau ou vapeur ; égoutter et ajouter {{use:butter}} de beurre."
+      ],
+      "completion": {
+        "type": "tenderness",
+        "description": "Légumes tendres"
+      },
+      "ingredientUsage": [
+        {
+          "id": "potatoes",
+          "ingredientId": "potatoes"
+        },
+        {
+          "id": "carrots",
+          "ingredientId": "carrots"
+        },
+        {
+          "id": "butter",
+          "ingredientId": "butter"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "component": "main",
+      "title": "Repos et sauce",
+      "summary": "Jarret reposé et repas dressé",
+      "durationMin": 10,
+      "dependencies": [
+        {
+          "stepId": "braise",
+          "relation": "after_finish",
+          "lagMin": 0
+        },
+        {
+          "stepId": "sides",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Laisser reposer 10 min, dégraisser le jus, ajuster la moutarde et servir avec les légumes."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Jarret reposé et repas dressé"
+      }
+    },
+    {
+      "id": "serve",
+      "component": "meal",
+      "title": "Servir",
+      "summary": "Repas servi",
+      "durationMin": 0,
+      "dependencies": [
+        {
+          "stepId": "rest",
+          "relation": "after_finish",
+          "lagMin": 0
+        }
+      ],
+      "resources": [],
+      "details": [
+        "Servir immédiatement."
+      ],
+      "completion": {
+        "type": "manual",
+        "description": "Repas servi"
+      },
+      "plan": {
+        "anchor": "serve"
+      }
+    }
+  ],
+  "advancePrep": [
+    {
+      "id": "thaw",
+      "title": "Décongeler complètement si nécessaire",
+      "timing": "24–48 h avant selon épaisseur",
+      "details": "Décongeler au réfrigérateur à 4 °C maximum. Si le cœur reste gelé, ne pas lancer le fumage ; prolonger la décongélation ou utiliser une méthode de décongélation sûre puis cuire immédiatement.",
+      "optional": true
+    }
+  ]
+}
