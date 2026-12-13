@@ -83,7 +83,7 @@ test('library exposes both Korean pork and Egg Fried Rice as executable meals', 
   for (const id of ['korean-pulled-pork-woodfire', 'egg-fried-rice']) {
     const entry = available.find(item => item.id === id);
     assert.ok(entry);
-    assert.equal(entry.qualification, 'untested');
+    assert.ok(entry.recipeUrl, `${id} requires an executable recipe file`);
     assert.match(entry.visual.imageUrl, /^\.\/assets\/recipes\/.*\.webp$/);
   }
 });
