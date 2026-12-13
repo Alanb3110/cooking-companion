@@ -20,12 +20,10 @@ class MemoryStorage {
   removeItem(key) { this.data.delete(key); }
 }
 
-test('timestamp editor is bootstrapped for normal cooks and persists through session API', () => {
-  assert.match(settingsJs, /import\('\.\/timestamp-editor\.js'\)/);
-  assert.match(timestampEditorJs, /editStepTimestamps/);
+test('timestamp editor delegates edits to the active cook without reloading or writing storage', () => {
   assert.match(timestampEditorJs, /datetime-local/);
-  assert.match(timestampEditorJs, /saveSessionState/);
-  assert.match(timestampEditorJs, /window\.location\.reload/);
+  assert.match(timestampEditorJs, /export function renderTimestampEditor/);
+  assert.doesNotMatch(timestampEditorJs, /saveSessionState|loadSessionState|window\.location\.reload/);
 });
 
 test('DEV test-cook tool is gated by DEV badge and supports restoring a previous session', () => {

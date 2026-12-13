@@ -132,3 +132,22 @@ test('the guarded storage helper is available in the offline shell', async () =>
   const serviceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.match(serviceWorker, /['"]\.\/js\/storage\.js['"]/);
 });
+
+test('a stale view cannot overwrite a later session save, even on first creation', () => {
+  const storage = new MemoryStorage();
+  const original = readSessionState(storage);
+  const started = { eggs: '2026-12-13T18:43:00.000Z' };
+  const raw = saveSessionState({ ...original.state, started }, storage, original.raw);
+  const updated = readSessionState(storage);
+  const next = saveSessionState({ ...updated.state, completed: started }, storage, raw);
+  for (const oldView of [original, updated]) {
+    assert.throws(() => saveSessionState(oldView.state, storage, oldView.raw),
+      error => error.code === 'conflict');
+    assert.equal(storage.getItem(SESSION_STORAGE_KEY), next);
+  }
+});
+
+test('invalid non-positive schema versions are preserved', () => {
+  const storage = new MemoryStorage([[SESSION_STORAGE_KEY, '{"schemaVersion":0}']]);
+  assert.equal(readSessionState(storage).status, 'preserved');
+});

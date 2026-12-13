@@ -10,7 +10,7 @@ The localStorage namespace remains `woodfire-companion-v1`; the record contains 
 ## Runtime lifecycle
 Each step remains `upcoming`, `active` or `done` using separate `started[stepId]` and `completed[stepId]` maps.
 
-The planner consumes corrected timestamps exactly like timestamps recorded live. Editing an actual time therefore triggers the same dependency-aware replanning after reload; historical facts are not represented as generic +5/+10/+15 delays.
+The planner consumes corrected timestamps exactly like timestamps recorded live. Editing an actual time therefore triggers the same dependency-aware replanning after editing; historical facts are not represented as generic +5/+10/+15 delays.
 
 ## Correcting actual timestamps
 The expanded task detail exposes the actual start and, when present, actual completion time using local date/time inputs.
@@ -27,7 +27,7 @@ Rules:
 - correcting a linked ready observation also updates its matching completion timestamp;
 - correcting a linked not-ready observation shifts its pending recheck by the same amount;
 - the earliest known progress timestamp is updated when a corrected start predates the previously recorded cook start;
-- after saving, the application reloads the persisted session and the planner recalculates downstream work from the corrected facts.
+- the active cook controller saves corrections and recalculates downstream work in place, keeping the corrected card expanded. Unedited timestamps retain their original precision.
 
 ## Test sessions
 Session V3 adds `isTest: boolean`, default `false`.
@@ -57,3 +57,8 @@ The timestamp editor is part of normal app behavior. DEV test tooling is loaded 
 
 ## Non-goals
 Session V3 does not add automatic timers, background notifications, ETA prediction, automatic completion from temperature, or multiple simultaneous real cook sessions.
+
+## Concurrent views
+Navigation is stored per tab in sessionStorage, scoped to the current session ID. Existing session view and tab fields remain the fallback. Returning to the library or selecting a tab never writes a cook snapshot.
+
+The app compares the stored payload with the last version it read or saved before writing. A stale snapshot cannot overwrite an intervening save or update the journal. The user can reload the current cook and retry. This optimistic check covers stale views, not simultaneous writes between the storage read and write. DEV mode saves the latest real session immediately before switching, and removes its backup only after a successful restore.

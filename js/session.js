@@ -58,7 +58,7 @@ export function migrateSessionState(value) {
   const hadExplicitView = Object.prototype.hasOwnProperty.call(value, 'view');
   let migrated = { ...value };
   let version = Number.isInteger(migrated.schemaVersion) ? migrated.schemaVersion : 1;
-  if (version > SESSION_SCHEMA_VERSION) {
+  if (version < 1 || version > SESSION_SCHEMA_VERSION) {
     throw new Error(`Unsupported session schemaVersion ${version}.`);
   }
 
@@ -99,8 +99,8 @@ function decodeSessionState(raw) {
 export function readSessionState(storage) {
   try {
     const raw = readStorageItem(SESSION_STORAGE_KEY, storage);
-    if (!raw) return { state: createDefaultSessionState(), status: 'empty', warning: null };
-    return { state: decodeSessionState(raw), status: 'ok', warning: null };
+    if (!raw) return { raw, state: createDefaultSessionState(), status: 'empty', warning: null };
+    return { raw, state: decodeSessionState(raw), status: 'ok', warning: null };
   } catch (error) {
     console.warn('État local illisible ou incompatible, réinitialisation.', error);
     const normalized = error instanceof LocalDataError ? error : preservedDataError(error);
@@ -117,13 +117,20 @@ export function loadSessionState(storage) {
   return readSessionState(storage).state;
 }
 
-export function saveSessionState(state, storage) {
+export function saveSessionState(state, storage, expectedRaw) {
   const existing = readStorageItem(SESSION_STORAGE_KEY, storage);
   if (existing) decodeSessionState(existing);
-  writeStorageItem(SESSION_STORAGE_KEY, JSON.stringify({
+  if (expectedRaw !== undefined && existing !== expectedRaw) {
+    throw new LocalDataError('Cuisson modifiée dans un autre onglet. Recharge la page avant de réessayer.', {
+      code: 'conflict'
+    });
+  }
+  const raw = JSON.stringify({
     ...state,
     schemaVersion: SESSION_SCHEMA_VERSION
-  }), storage);
+  });
+  if (raw !== existing) writeStorageItem(SESSION_STORAGE_KEY, raw, storage);
+  return raw;
 }
 
 export function firstKnownSessionTimestamp(value, now = new Date()) {

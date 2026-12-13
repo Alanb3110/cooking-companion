@@ -15,10 +15,12 @@ import {
 import {
   applyObservation,
   clearPendingRecheck,
+  editLatestObservationTimestamp,
   pendingRecheckDate
 } from './observations.js';
 import {
   completeStep,
+  editStepTimestamps,
   resetStep,
   startStep,
   stepLifecycle
@@ -111,9 +113,9 @@ export function createActiveCookController({
 
   function commit(nextState, { sync = true } = {}) {
     setState(nextState);
-    saveState();
+    const persisted = saveState();
     recomputeSchedule();
-    if (sync) syncJournal();
+    if (sync && persisted !== false) syncJournal();
     return getState();
   }
 
@@ -136,6 +138,17 @@ export function createActiveCookController({
     };
     commit(state);
     return result.record;
+  }
+
+  function correctTimes(stepId, { startedAt, completedAt, observedAt }) {
+    let next = getState();
+    if (observedAt !== undefined) {
+      const { observations, rechecks, started, completed } =
+        editLatestObservationTimestamp(next, stepId, observedAt);
+      next = { ...next, observations, rechecks, started, completed };
+    }
+    next = editStepTimestamps(next, stepId, { startedAt, completedAt });
+    commit(next);
   }
 
   function toggleStep(step, at = now()) {
@@ -199,6 +212,7 @@ export function createActiveCookController({
 
   return {
     applyStepObservation,
+    correctTimes,
     delayNext,
     getSchedule,
     recomputeSchedule,

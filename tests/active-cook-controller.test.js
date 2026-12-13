@@ -70,3 +70,18 @@ test('controller delays only the next actionable task', () => {
   assert.equal(controller.delayNext(10), true);
   assert.equal(Object.values(getState().taskShifts).reduce((sum, value) => sum + value, 0), 10);
 });
+
+test('correcting a checkpoint replans its recheck without changing unrelated progress', () => {
+  const { controller, getState } = createHarness();
+  const schedule = controller.refresh();
+  const step = recipe.steps.find(candidate => candidate.recheck?.notReadyMin);
+  const option = getObservationOptions(step, recipe).find(candidate => candidate.outcome === 'recheck');
+  const at = schedule.find(item => item.step.id === step.id).start;
+  controller.applyStepObservation(step, option, at);
+  const before = Date.parse(getState().rechecks[step.id]);
+  const observedAt = new Date(at.getTime() + 45 * 60000);
+  controller.correctTimes(step.id, { observedAt });
+  assert.equal(Date.parse(getState().rechecks[step.id]), before + 45 * 60000);
+  assert.equal(getState().observations.at(-1).timestamp, observedAt.toISOString());
+  assert.equal(controller.getSchedule().find(item => item.step.id === step.id).end.getTime(), before + 45 * 60000);
+});
