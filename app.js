@@ -1,7 +1,7 @@
 import { createActiveCookController } from './js/active-cook-controller.js';
 import { loadLibrary, findLibraryRecipe, recipeQualification } from './js/library.js';
 import { loadRecipe } from './js/recipe-loader.js';
-import { formatWoodfireSummary, scaleIngredients, validateRecipe } from './js/recipe.js';
+import { formatWoodfireSummary, validateRecipe } from './js/recipe.js';
 import { renderPreCook } from './js/prep-ui.js';
 import { clearJournal, createSessionId, readJournal } from './js/journal.js';
 import { renderJournalEntries } from './js/journal-ui.js';
@@ -30,7 +30,7 @@ const LIBRARY_URL = './recipes/index.json';
 
 let library = null;
 let recipe = null;
-let activeEntry = null;
+let selectionRequest = 0;
 let selectedRecipe = null;
 let selectedEntry = null;
 let configServings = 4;
@@ -84,7 +84,6 @@ const recipeMeta = $('recipeMeta');
 const servingsValue = $('servingsValue');
 const ingredientsHeading = $('ingredientsHeading');
 const componentList = $('componentList');
-const ingredientPreview = $('ingredientPreview');
 const startTimeHint = $('startTimeHint');
 const configMealHour = $('configMealHour');
 const configMealMinute = $('configMealMinute');
@@ -328,15 +327,20 @@ function renderLibrary() {
 }
 
 async function openRecipe(entry) {
+  const request = ++selectionRequest;
   clearError();
   try {
+    const loaded = await loadRecipe(entry.recipeUrl);
+    if (request !== selectionRequest) return;
+    if (loaded.id !== entry.id) throw new Error('Recipe ID differs from the selected card.');
     selectedEntry = entry;
-    selectedRecipe = await loadRecipe(entry.recipeUrl);
+    selectedRecipe = loaded;
     configServings = state.recipeId === selectedRecipe.id ? state.servings : selectedRecipe.servings.reference;
     configMealTime = state.mealTime || '20:00';
     renderRecipeDetail();
     showView('recipe');
   } catch (error) {
+    if (request !== selectionRequest) return;
     console.error(error);
     showError('Impossible de charger cette recette. Réessaie en ligne puis recharge la page.');
   }
@@ -395,28 +399,6 @@ function renderRecipeDetail() {
 function renderScaledRecipeDetails() {
   servingsValue.textContent = configServings;
   ingredientsHeading.textContent = `Pour ${configServings} personne${configServings > 1 ? 's' : ''}`;
-  const scaled = scaleIngredients(selectedRecipe, configServings);
-  ingredientPreview.innerHTML = '';
-
-  for (const ingredient of scaled) {
-    const row = document.createElement('div');
-    row.className = 'ingredient-row';
-    const left = document.createElement('div');
-    const name = document.createElement('strong');
-    name.textContent = ingredient.name;
-    left.appendChild(name);
-    if (ingredient.preparation) {
-      const note = document.createElement('span');
-      note.textContent = ingredient.preparation;
-      left.appendChild(note);
-    }
-    const quantity = document.createElement('span');
-    quantity.className = 'ingredient-quantity';
-    quantity.textContent = `${ingredient.optional ? 'Option · ' : ''}${formatIngredientQuantity(ingredient)}`;
-    row.append(left, quantity);
-    ingredientPreview.appendChild(row);
-  }
-
   renderPreCook(selectedRecipe, configServings, formatIngredientQuantity);
 
   const firstStart = recommendedStartFromPlan(selectedRecipe, {
@@ -465,7 +447,6 @@ function ensureSessionMetadata(resetSession) {
 
 async function activateRecipe(entry, loadedRecipe, resetSession) {
   recipe = loadedRecipe;
-  activeEntry = entry;
   if (resetSession) state = resetCookProgress(state);
   ensureSessionMetadata(resetSession);
   if (resetSession || !state.recipeSnapshot) state.recipeSnapshot = snapshotRecipe(recipe);
@@ -498,6 +479,7 @@ async function startConfiguredCook() {
 }
 
 async function resumeCook() {
+  selectionRequest++;
   const latest = readSessionState();
   if (!latest.error && latest.raw !== savedSession) {
     savedSession = latest.raw;
